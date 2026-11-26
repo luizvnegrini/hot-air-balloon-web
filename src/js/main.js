@@ -1,133 +1,133 @@
 /**
  * Hot Air Balloon Web — Main interactions
- * Scroll reveal, form validation, smooth nav
+ * Scroll reveal (choreographed), form validation, active nav
  */
 
 (function () {
- 'use strict';
+  'use strict';
 
- // Scroll reveal via IntersectionObserver
- function initScrollReveal() {
-   const elements = document.querySelectorAll('.hab-reveal');
-   if (!elements.length) return;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-   const observer = new IntersectionObserver(
-     (entries) => {
-       entries.forEach((entry) => {
-         if (entry.isIntersecting) {
-           entry.target.classList.add('is-visible');
-           observer.unobserve(entry.target);
-         }
-       });
-     },
-     { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
-   );
+  function initScrollReveal() {
+    const elements = document.querySelectorAll('.hab-reveal');
+    if (!elements.length) return;
 
-   elements.forEach((el) => observer.observe(el));
- }
+    if (prefersReducedMotion.matches) {
+      elements.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
 
- // Contact form validation
- function initContactForm() {
-   const form = document.getElementById('contact-form');
-   if (!form) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
+    );
 
-   form.addEventListener('submit', (e) => {
-     e.preventDefault();
-     const name = form.querySelector('[name="name"]');
-     const email = form.querySelector('[name="email"]');
-     const message = form.querySelector('[name="message"]');
-     let valid = true;
+    elements.forEach((el) => observer.observe(el));
+  }
 
-     [name, email, message].forEach((field) => {
-       field.style.borderColor = '';
-     });
+  function initContactForm() {
+    const form = document.getElementById('contact-form');
+    if (!form) return;
 
-     if (!name.value.trim()) {
-       name.style.borderColor = 'var(--hab-color-error)';
-       valid = false;
-     }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = form.querySelector('[name="name"]');
+      const email = form.querySelector('[name="email"]');
+      const message = form.querySelector('[name="message"]');
+      let valid = true;
 
-     if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
-       email.style.borderColor = 'var(--hab-color-error)';
-       valid = false;
-     }
+      [name, email, message].forEach((field) => {
+        field.style.borderColor = '';
+      });
 
-     if (!message.value.trim()) {
-       message.style.borderColor = 'var(--hab-color-error)';
-       valid = false;
-     }
+      if (!name.value.trim()) {
+        name.style.borderColor = 'var(--hab-color-error)';
+        valid = false;
+      }
 
-     if (valid) {
-       // TODO: integrate with Supabase Edge Function
-       const btn = form.querySelector('button[type="submit"]');
-       const originalText = btn.textContent;
-       btn.textContent = 'Enviado!';
-       btn.disabled = true;
-       setTimeout(() => {
-         btn.textContent = originalText;
-         btn.disabled = false;
-         form.reset();
-       }, 3000);
-     }
-   });
- }
+      if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        email.style.borderColor = 'var(--hab-color-error)';
+        valid = false;
+      }
 
- // Data deletion form
- function initDeletionForm() {
-   const form = document.getElementById('deletion-form');
-   if (!form) return;
+      if (!message.value.trim()) {
+        message.style.borderColor = 'var(--hab-color-error)';
+        valid = false;
+      }
 
-   form.addEventListener('submit', (e) => {
-     e.preventDefault();
-     const email = form.querySelector('[name="email"]');
-     const confirm = form.querySelector('[name="confirm"]');
+      if (valid) {
+        const btn = form.querySelector('button[type="submit"]');
+        const originalText = btn.textContent;
+        btn.textContent = 'Enviado!';
+        btn.disabled = true;
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.disabled = false;
+          form.reset();
+        }, 3000);
+      }
+    });
+  }
 
-     if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
-       email.style.borderColor = 'var(--hab-color-error)';
-       return;
-     }
+  function initDeletionForm() {
+    const form = document.getElementById('deletion-form');
+    if (!form) return;
 
-     if (!confirm.checked) {
-       confirm.parentElement.style.color = 'var(--hab-color-error)';
-       return;
-     }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = form.querySelector('[name="email"]');
+      const confirm = form.querySelector('[name="confirm"]');
 
-     // TODO: integrate with Supabase → Discord webhook
-     const btn = form.querySelector('button[type="submit"]');
-     btn.textContent = 'Solicitação enviada';
-     btn.disabled = true;
-   });
- }
+      if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        email.style.borderColor = 'var(--hab-color-error)';
+        return;
+      }
 
- // Active nav link on scroll
- function initActiveNav() {
-   const sections = document.querySelectorAll('section[id]');
-   const links = document.querySelectorAll('.hab-nav__links a[href^="#"]');
-   if (!sections.length || !links.length) return;
+      if (!confirm.checked) {
+        confirm.parentElement.style.color = 'var(--hab-color-error)';
+        return;
+      }
 
-   const observer = new IntersectionObserver(
-     (entries) => {
-       entries.forEach((entry) => {
-         if (entry.isIntersecting) {
-           links.forEach((link) => link.style.color = '');
-           const active = document.querySelector(
-             `.hab-nav__links a[href="#${entry.target.id}"]`
-           );
-           if (active) active.style.color = 'var(--hab-color-accent)';
-         }
-       });
-     },
-     { threshold: 0.3 }
-   );
+      const btn = form.querySelector('button[type="submit"]');
+      btn.textContent = 'Solicitação enviada';
+      btn.disabled = true;
+    });
+  }
 
-   sections.forEach((section) => observer.observe(section));
- }
+  function initActiveNav() {
+    const sections = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.hab-nav__links a[href^="#"]');
+    if (!sections.length || !links.length) return;
 
- // Init on DOM ready
- document.addEventListener('DOMContentLoaded', () => {
-   initScrollReveal();
-   initContactForm();
-   initDeletionForm();
-   initActiveNav();
- });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            links.forEach((link) => link.classList.remove('active'));
+            const active = document.querySelector(
+              `.hab-nav__links a[href="#${entry.target.id}"]`
+            );
+            if (active) active.classList.add('active');
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initScrollReveal();
+    initContactForm();
+    initDeletionForm();
+    initActiveNav();
+  });
 })();

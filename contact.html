@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato — Hot Air Balloon</title>
+  <meta name="description" content="Entre em contato com a equipe Hot Air Balloon. Dúvidas, sugestões ou parcerias.">
+  <meta name="theme-color" content="#0A0E17">
+  <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+  <a class="hab-skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="hab-nav">
+    <div class="hab-nav__inner">
+      <a href="/" class="hab-nav__logo">🎈 Hot Air Balloon</a>
+      <ul class="hab-nav__links">
+        <li><a href="index.html#features">Recursos</a></li>
+        <li><a href="index.html#about">Sobre</a></li>
+        <li><a href="contact.html" class="active">Contato</a></li>
+        <li><a href="privacy.html">Privacidade</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hab-section">
+      <div class="hab-container">
+        <h1 class="hab-section__title hab-reveal">Fale conosco</h1>
+        <p class="hab-section__desc hab-reveal">
+          Tem dúvidas, sugestões ou quer saber mais sobre o Hot Air Balloon? Preencha o formulário abaixo e responderemos o mais breve possível.
+        </p>
+
+        <form id="contact-form" class="hab-form hab-reveal" novalidate>
+          <div class="hab-field">
+            <label for="name">Nome completo</label>
+            <input type="text" id="name" name="name" class="hab-input" required autocomplete="name" placeholder="Seu nome">
+          </div>
+
+          <div class="hab-field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" class="hab-input" required autocomplete="email" placeholder="seu@email.com">
+          </div>
+
+          <div class="hab-field">
+            <label for="message">Mensagem</label>
+            <textarea id="message" name="message" class="hab-textarea" required placeholder="Como podemos ajudar?"></textarea>
+          </div>
+
+          <button type="submit" class="hab-btn hab-btn--primary">Enviar mensagem</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hab-footer">
+    <div class="hab-container">
+      <p class="hab-footer__text">© 2026 Hot Air Balloon. Todos os direitos reservados.</p>
+      <ul class="hab-footer__links">
+        <li><a href="privacy.html">Política de Privacidade</a></li>
+        <li><a href="index.html">Voltar ao início</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="src/js/main.js"></script>
+</body>
+</html>

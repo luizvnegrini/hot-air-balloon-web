@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Política de Privacidade — Hot Air Balloon</title>
   <meta name="description" content="Política de privacidade e solicitação de exclusão de dados do Hot Air Balloon. Em conformidade com LGPD e GDPR.">
-  <meta name="theme-color" content="#0A0E17">
+  <meta name="theme-color" content="#1C1C1E">
   <link rel="stylesheet" href="src/css/styles.css">
 </head>
 <body>
@@ -13,7 +13,7 @@
 
   <header class="hab-nav">
     <div class="hab-nav__inner">
-      <a href="/" class="hab-nav__logo"> Hot Air Balloon</a>
+      <a href="/" class="hab-nav__logo">Hot Air Balloon</a>
       <ul class="hab-nav__links">
         <li><a href="index.html#features">Recursos</a></li>
         <li><a href="index.html#about">Sobre</a></li>
@@ -24,41 +24,47 @@
   </header>
 
   <main id="main">
-    <!-- Política de Privacidade -->
+    <section class="hab-page-header">
+      <div class="hab-container">
+        <h1 class="hab-page-header__title hab-reveal">Política de Privacidade</h1>
+        <p class="hab-page-header__desc hab-reveal">Última atualização: Novembro de 2026</p>
+      </div>
+    </section>
+
     <section class="hab-section">
       <div class="hab-container">
-        <h1 class="hab-section__title hab-reveal">Política de Privacidade</h1>
-        <p class="hab-section__desc hab-reveal">Última atualização: Novembro de 2026</p>
+        <div class="hab-card-grid" style="grid-template-columns: 1fr;">
+          <article class="hab-card hab-reveal">
+            <h3 class="hab-card__title">Dados que coletamos</h3>
+            <p class="hab-card__text">Coletamos apenas os dados necessários para o funcionamento do app: e-mail de cadastro, localização GPS durante voos (com sua permissão), dados de perfil e preferências. Não vendemos nem compartilhamos seus dados com terceiros para fins comerciais.</p>
+          </article>
 
-        <div class="hab-card hab-reveal" style="margin-bottom: var(--hab-space-6);">
-          <h3 class="hab-card__title">Dados que coletamos</h3>
-          <p class="hab-card__text">Coletamos apenas os dados necessários para o funcionamento do app: e-mail de cadastro, localização GPS durante voos (com sua permissão), dados de perfil e preferências. Não vendemos nem compartilhamos seus dados com terceiros para fins comerciais.</p>
-        </div>
+          <article class="hab-card hab-reveal">
+            <h3 class="hab-card__title">Como usamos seus dados</h3>
+            <p class="hab-card__text">Seus dados são usados exclusivamente para: autenticação, rastreamento de voos, coordenação de equipe, previsão do tempo personalizada e comunicação sobre atualizações do app. A base legal é o consentimento e a execução do serviço.</p>
+          </article>
 
-        <div class="hab-card hab-reveal" style="margin-bottom: var(--hab-space-6);">
-          <h3 class="hab-card__title">Como usamos seus dados</h3>
-          <p class="hab-card__text">Seus dados são usados exclusivamente para: autenticação, rastreamento de voos, coordenação de equipe, previsão do tempo personalizada e comunicação sobre atualizações do app. A base legal é o consentimento e a execução do serviço.</p>
-        </div>
+          <article class="hab-card hab-reveal">
+            <h3 class="hab-card__title">Armazenamento e segurança</h3>
+            <p class="hab-card__text">Os dados são armazenados no Supabase com criptografia em repouso e em trânsito. Servidores estão localizados em regiões compatíveis com LGPD e GDPR. Acesso é restrito à equipe autorizada.</p>
+          </article>
 
-        <div class="hab-card hab-reveal" style="margin-bottom: var(--hab-space-6);">
-          <h3 class="hab-card__title">Armazenamento e segurança</h3>
-          <p class="hab-card__text">Os dados são armazenados no Supabase com criptografia em repouso e em trânsito. Servidores estão localizados em regiões compatíveis com LGPD e GDPR. Acesso é restrito à equipe autorizada.</p>
-        </div>
-
-        <div class="hab-card hab-reveal" style="margin-bottom: var(--hab-space-6);">
-          <h3 class="hab-card__title">Seus direitos (LGPD / GDPR)</h3>
-          <p class="hab-card__text">Você tem direito a: acessar, corrigir, portar e excluir seus dados a qualquer momento. Para exercer qualquer desses direitos, use o formulário abaixo ou entre em contato pelo e-mail indicado na página de Contato.</p>
+          <article class="hab-card hab-reveal">
+            <h3 class="hab-card__title">Seus direitos (LGPD / GDPR)</h3>
+            <p class="hab-card__text">Você tem direito a: acessar, corrigir, portar e excluir seus dados a qualquer momento. Para exercer qualquer desses direitos, use o formulário abaixo ou entre em contato pelo e-mail indicado na página de Contato.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Exclusão de Dados -->
     <section class="hab-section hab-section--alt">
       <div class="hab-container">
-        <h2 class="hab-section__title hab-reveal">Solicitar exclusão de dados</h2>
-        <p class="hab-section__desc hab-reveal">
-          Preencha o formulário abaixo para solicitar a exclusão permanente de todos os seus dados. Esta ação é irreversível. Sua solicitação será processada em até 30 dias, conforme exigido pela LGPD e GDPR.
-        </p>
+        <div class="hab-section__header">
+          <h2 class="hab-section__title hab-reveal">Solicitar exclusão de dados</h2>
+          <p class="hab-section__desc hab-reveal">
+            Preencha o formulário abaixo para solicitar a exclusão permanente de todos os seus dados. Esta ação é irreversível. Sua solicitação será processada em até 30 dias, conforme exigido pela LGPD e GDPR.
+          </p>
+        </div>
 
         <form id="deletion-form" class="hab-form hab-reveal" novalidate>
           <div class="hab-field">
@@ -80,7 +86,7 @@
   </main>
 
   <footer class="hab-footer">
-    <div class="hab-container">
+    <div class="hab-footer__inner">
       <p class="hab-footer__text">© 2026 Hot Air Balloon. Todos os direitos reservados.</p>
       <ul class="hab-footer__links">
         <li><a href="contact.html">Contato</a></li>

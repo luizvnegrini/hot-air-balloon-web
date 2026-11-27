@@ -188,12 +188,19 @@ img, svg { max-width: 100%; height: auto; display: block; }
 }
 
 .hab-nav__logo {
-  font-family: var(--hab-font-display);
-  font-size: var(--hab-font-size-lg);
-  font-weight: 700;
-  color: var(--hab-color-text-primary);
-  letter-spacing: var(--hab-tracking-tight);
+  display: flex;
+  align-items: center;
   transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.hab-nav__logo-img {
+  height: 40px;
+  width: auto;
+  border-radius: var(--hab-radius-sm);
+}
+
+@media (min-width: 768px) {
+  .hab-nav__logo-img { height: 44px; }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -256,6 +263,17 @@ img, svg { max-width: 100%; height: auto; display: block; }
   position: relative;
   z-index: 1;
   max-width: 780px;
+}
+
+.hab-hero__logo {
+  width: 180px;
+  height: auto;
+  border-radius: var(--hab-radius-md);
+  margin-bottom: var(--hab-space-8);
+}
+
+@media (min-width: 768px) {
+  .hab-hero__logo { width: 220px; }
 }
 
 .hab-hero__badge {
@@ -1000,4 +1018,170 @@ img, svg { max-width: 100%; height: auto; display: block; }
   .hab-footer__link--discrete:hover {
     color: var(--hab-color-text-muted) !important;
   }
+}
+
+/* --- Feature Animation Containers (JS-driven, no giant icons) --- */
+.hab-feature__anim {
+  position: relative;
+  background: var(--hab-color-bg-card);
+  border: 1px solid var(--hab-color-border);
+  border-radius: var(--hab-radius-2xl);
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hab-anim-canvas {
+  width: 100%;
+  height: 240px;
+  display: block;
+}
+
+.hab-anim-label {
+  position: absolute;
+  bottom: var(--hab-space-4);
+  left: var(--hab-space-4);
+  font-family: var(--hab-font-mono);
+  font-size: var(--hab-font-size-xs);
+  color: var(--hab-color-accent);
+  opacity: 0.7;
+  letter-spacing: var(--hab-tracking-wide);
+}
+
+/* Parallax layers for map3d animation */
+.hab-parallax {
+  position: relative;
+  width: 100%;
+  height: 240px;
+}
+
+.hab-parallax__layer {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--hab-radius-2xl);
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+
+.hab-parallax__layer--back {
+  background: linear-gradient(180deg, rgba(48, 209, 88, 0.04) 0%, transparent 60%);
+  border-bottom: 1px solid rgba(48, 209, 88, 0.08);
+}
+
+.hab-parallax__layer--mid {
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 40px,
+    rgba(48, 209, 88, 0.06) 40px,
+    rgba(48, 209, 88, 0.06) 41px
+  );
+}
+
+.hab-parallax__layer--front {
+  background: radial-gradient(circle at 60% 40%, rgba(48, 209, 88, 0.15) 0%, transparent 50%);
+}
+
+/* Metrics grid for FAI competition section */
+.hab-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--hab-space-4);
+  margin-top: var(--hab-space-10);
+}
+
+@media (min-width: 768px) {
+  .hab-metrics-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.hab-metric-card {
+  background: var(--hab-color-bg-card);
+  border: 1px solid var(--hab-color-border);
+  border-radius: var(--hab-radius-xl);
+  padding: var(--hab-space-6);
+  text-align: center;
+  transition: border-color var(--duration-normal) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hab-metric-card:hover { border-color: rgba(48, 209, 88, 0.25); }
+}
+
+.hab-metric-card__value {
+  display: block;
+  font-family: var(--hab-font-display);
+  font-size: var(--hab-font-size-3xl);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--hab-color-accent);
+  line-height: 1;
+  margin-bottom: var(--hab-space-2);
+}
+
+.hab-metric-card__label {
+  font-size: var(--hab-font-size-xs);
+  color: var(--hab-color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--hab-tracking-wide);
+}
+
+/* Offline indicator animation */
+.hab-offline-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--hab-space-4);
+}
+
+.hab-offline-indicator__icon {
+  width: 48px;
+  height: 48px;
+  color: var(--hab-color-accent);
+  transition: color var(--duration-slow) var(--ease-out);
+}
+
+.hab-offline-indicator__icon.is-offline {
+  color: var(--hab-color-text-disabled);
+}
+
+.hab-offline-indicator__status {
+  font-family: var(--hab-font-mono);
+  font-size: var(--hab-font-size-sm);
+  color: var(--hab-color-accent);
+  letter-spacing: var(--hab-tracking-wide);
+  transition: color var(--duration-slow) var(--ease-out);
+}
+
+.hab-offline-indicator__status.is-offline {
+  color: var(--hab-color-text-disabled);
+}
+
+.hab-offline-indicator__bar {
+  width: 120px;
+  height: 3px;
+  background: var(--hab-color-border);
+  border-radius: var(--hab-radius-full);
+  overflow: hidden;
+}
+
+.hab-offline-indicator__bar::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--hab-color-accent);
+  border-radius: var(--hab-radius-full);
+  animation: hab-offline-pulse 2s var(--ease-in-out) infinite;
+}
+
+@keyframes hab-offline-pulse {
+  0%, 100% { transform: translateX(-100%); }
+  50% { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hab-offline-indicator__bar::after { animation: none; transform: translateX(0); }
+  .hab-parallax__layer { transition: none; }
 }

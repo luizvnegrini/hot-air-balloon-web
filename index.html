@@ -17,7 +17,9 @@
 
   <header class="hab-nav">
     <div class="hab-nav__inner">
-      <a href="/" class="hab-nav__logo">Hot Air Balloon</a>
+      <a href="/" class="hab-nav__logo">
+        <img src="src/assets/logo-dark.jpeg" alt="Hot Air Balloon" class="hab-nav__logo-img">
+      </a>
       <ul class="hab-nav__links">
         <li><a href="#features">Recursos</a></li>
         <li><a href="#competition">Competição</a></li>
@@ -31,6 +33,7 @@
     <!-- Hero -->
     <section class="hab-hero">
       <div class="hab-container hab-hero__content">
+        <img src="src/assets/logo-dark.jpeg" alt="Hot Air Balloon Competitions & Flights" class="hab-hero__logo hab-reveal">
         <span class="hab-hero__badge hab-reveal">Para pilotos de competição FAI</span>
         <h1 class="hab-hero__title hab-reveal">Cada metro<br><span>conta.</span></h1>
         <p class="hab-hero__subtitle hab-reveal">
@@ -38,10 +41,7 @@
           telemetria em background com tela bloqueada. Precisão absoluta no ar.
         </p>
         <div class="hab-hero__actions hab-reveal">
-          <a href="#features" class="hab-btn hab-btn--primary">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-            Conhecer recursos
-          </a>
+          <a href="#features" class="hab-btn hab-btn--primary">Conhecer recursos</a>
           <a href="#competition" class="hab-btn hab-btn--secondary">Competição FAI</a>
         </div>
         <div class="hab-hero__metrics hab-reveal">
@@ -61,58 +61,39 @@
       </div>
     </section>
 
-    <!-- Feature A: Do solo ao ar -->
+    <!-- Feature A: Detecção automática -->
     <section id="features" class="hab-section">
       <div class="hab-container">
         <div class="hab-feature">
           <div class="hab-feature__content hab-reveal">
-            <div class="hab-feature__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12A10 10 0 1 1 12 2"/><path d="M22 2 13 11"/><path d="M16 2h6v6"/></svg>
-            </div>
             <h2 class="hab-feature__title">Do solo ao ar, automaticamente</h2>
             <p class="hab-feature__text">
               Modo preflight com puck 3D no mapa. Detecção automática de decolagem quando
               AGL ≥ 2m e climb > 0.4 m/s. A gravação inicia sem nenhum toque — você só precisa voar.
             </p>
           </div>
-          <div class="hab-feature__visual hab-reveal">
-            <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.5">
-              <circle cx="100" cy="100" r="80" opacity="0.2"/>
-              <circle cx="100" cy="100" r="60" opacity="0.3"/>
-              <circle cx="100" cy="100" r="40" opacity="0.4"/>
-              <circle cx="100" cy="100" r="8" fill="currentColor" opacity="0.8"/>
-              <path d="M100 60 L100 20" stroke-dasharray="4 4" opacity="0.5"/>
-              <path d="M90 30 L100 20 L110 30" opacity="0.6"/>
-              <text x="100" y="150" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.5">AGL 2m+</text>
-            </svg>
+          <div class="hab-feature__anim hab-reveal" data-anim="detection">
+            <canvas class="hab-anim-canvas" aria-hidden="true"></canvas>
+            <span class="hab-anim-label">Detecção ativa</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Feature B: Tudo gravado -->
+    <!-- Feature B: Telemetria background -->
     <section class="hab-section hab-section--alt">
       <div class="hab-container">
         <div class="hab-feature hab-feature--reverse">
           <div class="hab-feature__content hab-reveal">
-            <div class="hab-feature__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            </div>
             <h2 class="hab-feature__title">Tudo gravado, mesmo com tela bloqueada</h2>
             <p class="hab-feature__text">
               Foreground service nativo com wake lock. GPS, variômetro e posição da equipe
               continuam gravando com telefone bloqueado ou app em background. Intervalo de 1s, sem perda de dados.
             </p>
           </div>
-          <div class="hab-feature__visual hab-reveal">
-            <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.5">
-              <rect x="60" y="30" width="80" height="140" rx="12" opacity="0.3"/>
-              <rect x="70" y="50" width="60" height="100" rx="4" opacity="0.2"/>
-              <circle cx="100" cy="160" r="5" opacity="0.4"/>
-              <path d="M75 80 L85 90 L95 75 L105 95 L115 85 L125 100" stroke-width="2" opacity="0.7"/>
-              <path d="M75 110 L125 110" stroke-dasharray="3 3" opacity="0.3"/>
-              <text x="100" y="130" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.5">REC 01:23:45</text>
-            </svg>
+          <div class="hab-feature__anim hab-reveal" data-anim="telemetry">
+            <canvas class="hab-anim-canvas" aria-hidden="true"></canvas>
+            <span class="hab-anim-label">REC 01:23:45</span>
           </div>
         </div>
       </div>
@@ -123,25 +104,18 @@
       <div class="hab-container">
         <div class="hab-feature">
           <div class="hab-feature__content hab-reveal">
-            <div class="hab-feature__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" x2="8" y1="2" y2="18"/><line x1="16" x2="16" y1="6" y2="22"/></svg>
-            </div>
             <h2 class="hab-feature__title">Mapa 3D com terreno real</h2>
             <p class="hab-feature__text">
               Terreno digital (DEM), sombras direcionais, modelos 3D, alvos declarados com altura.
               Fita de rastro com altitude codificada por cor. Cinema na geometria do seu voo.
             </p>
           </div>
-          <div class="hab-feature__visual hab-reveal">
-            <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M20 140 L60 120 L100 130 L140 100 L180 110" opacity="0.4"/>
-              <path d="M20 150 L60 135 L100 145 L140 120 L180 130" opacity="0.3"/>
-              <path d="M20 160 L60 150 L100 158 L140 140 L180 148" opacity="0.2"/>
-              <ellipse cx="120" cy="70" rx="20" ry="25" opacity="0.5" fill="currentColor" fill-opacity="0.1"/>
-              <path d="M112 92 L115 110 L125 110 L128 92" opacity="0.4"/>
-              <circle cx="120" cy="60" r="3" fill="currentColor" opacity="0.7"/>
-              <path d="M40 135 C50 130, 70 125, 100 128 C130 131, 150 120, 170 115" stroke-width="2" opacity="0.6" stroke-dasharray="4 2"/>
-            </svg>
+          <div class="hab-feature__anim hab-reveal" data-anim="map3d">
+            <div class="hab-parallax" aria-hidden="true">
+              <div class="hab-parallax__layer hab-parallax__layer--back"></div>
+              <div class="hab-parallax__layer hab-parallax__layer--mid"></div>
+              <div class="hab-parallax__layer hab-parallax__layer--front"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -152,35 +126,21 @@
       <div class="hab-container">
         <div class="hab-feature hab-feature--reverse">
           <div class="hab-feature__content hab-reveal">
-            <div class="hab-feature__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </div>
             <h2 class="hab-feature__title">Equipe ao vivo no mapa</h2>
             <p class="hab-feature__text">
               Cada membro da equipe visível em tempo real com altitude AGL. Toque para navegar
               até a posição de qualquer membro. Overlay de telemetria compartilhada entre piloto e crew.
             </p>
           </div>
-          <div class="hab-feature__visual hab-reveal">
-            <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.5">
-              <circle cx="60" cy="80" r="12" opacity="0.5"/>
-              <circle cx="60" cy="80" r="4" fill="currentColor" opacity="0.7"/>
-              <text x="60" y="105" text-anchor="middle" font-size="8" fill="currentColor" opacity="0.5">P1</text>
-              <circle cx="140" cy="60" r="12" opacity="0.5"/>
-              <circle cx="140" cy="60" r="4" fill="currentColor" opacity="0.7"/>
-              <text x="140" y="85" text-anchor="middle" font-size="8" fill="currentColor" opacity="0.5">C1</text>
-              <circle cx="100" cy="140" r="12" opacity="0.5"/>
-              <circle cx="100" cy="140" r="4" fill="currentColor" opacity="0.7"/>
-              <text x="100" y="165" text-anchor="middle" font-size="8" fill="currentColor" opacity="0.5">C2</text>
-              <path d="M65 82 L135 62" stroke-dasharray="4 4" opacity="0.3"/>
-              <path d="M65 85 L95 135" stroke-dasharray="4 4" opacity="0.3"/>
-            </svg>
+          <div class="hab-feature__anim hab-reveal" data-anim="team">
+            <canvas class="hab-anim-canvas" aria-hidden="true"></canvas>
+            <span class="hab-anim-label">3 membros ativos</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Feature E: Competição séria -->
+    <!-- Feature E: Competição FAI -->
     <section id="competition" class="hab-section">
       <div class="hab-container">
         <div class="hab-section__header">
@@ -192,28 +152,47 @@
           </p>
         </div>
 
-        <div class="hab-card-grid">
-          <article class="hab-card hab-reveal">
-            <div class="hab-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        <div class="hab-metrics-grid hab-reveal">
+          <div class="hab-metric-card">
+            <span class="hab-metric-card__value" data-counter="qnh">1013.25</span>
+            <span class="hab-metric-card__label">QNH hPa</span>
+          </div>
+          <div class="hab-metric-card">
+            <span class="hab-metric-card__value" data-counter="targets">12</span>
+            <span class="hab-metric-card__label">Alvos ativos</span>
+          </div>
+          <div class="hab-metric-card">
+            <span class="hab-metric-card__value" data-counter="radius">500</span>
+            <span class="hab-metric-card__label">Raio (m)</span>
+          </div>
+          <div class="hab-metric-card">
+            <span class="hab-metric-card__value" data-counter="score">98.7</span>
+            <span class="hab-metric-card__label">Pontuação</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature F: Offline -->
+    <section class="hab-section hab-section--alt">
+      <div class="hab-container">
+        <div class="hab-feature">
+          <div class="hab-feature__content hab-reveal">
+            <h2 class="hab-feature__title">Offline onde importa</h2>
+            <p class="hab-feature__text">
+              Competições são em área rural sem sinal. Empacote 30–80 km de mapa antes da prova.
+              Tiles, terreno e alvos funcionam sem conexão. Quando o sinal voltar, sync automático.
+            </p>
+          </div>
+          <div class="hab-feature__anim hab-reveal" data-anim="offline">
+            <div class="hab-offline-indicator" aria-hidden="true">
+              <div class="hab-offline-indicator__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l22 22"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.56 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              </div>
+              <span class="hab-offline-indicator__status">Online</span>
+              <div class="hab-offline-indicator__bar"></div>
             </div>
-            <h3 class="hab-card__title">Alvos 3D</h3>
-            <p class="hab-card__text">Cilindros com raio e altura configuráveis. PDG, JDG, HWZ — todos os tipos de alvo suportados com visualização no mapa 3D.</p>
-          </article>
-          <article class="hab-card hab-reveal">
-            <div class="hab-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
-            </div>
-            <h3 class="hab-card__title">Relatórios FAI</h3>
-            <p class="hab-card__text">Exportação de dados de voo em formatos compatíveis com validação oficial. Correção QNH e timestamps precisos.</p>
-          </article>
-          <article class="hab-card hab-reveal">
-            <div class="hab-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
-            <h3 class="hab-card__title">Offline onde importa</h3>
-            <p class="hab-card__text">Competições são em área rural sem sinal. Empacote 30–80 km de mapa antes da prova. Tiles, terreno e alvos funcionam sem conexão.</p>
-          </article>
+          </div>
         </div>
       </div>
     </section>

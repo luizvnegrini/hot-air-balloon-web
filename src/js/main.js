@@ -146,33 +146,77 @@
     const form = document.getElementById('delete-account-form');
     if (!form) return;
 
+    const emailField = form.querySelector('[name="email"]');
+    const reasonField = form.querySelector('[name="reason"]');
+    const confirmField = form.querySelector('[name="confirm"]');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const cancelLink = form.querySelector('.hab-btn--secondary');
+
+    function clearErrors() {
+      emailField.style.borderColor = '';
+      confirmField.parentElement.style.color = '';
+      const existingMsg = form.querySelector('.hab-form-message');
+      if (existingMsg) existingMsg.remove();
+    }
+
+    function showMessage(text, type) {
+      const existing = form.querySelector('.hab-form-message');
+      if (existing) existing.remove();
+      const msg = document.createElement('p');
+      msg.className = 'hab-form-message';
+      msg.style.cssText = `margin-top:var(--hab-space-4);font-size:var(--hab-font-size-sm);color:${type === 'error' ? 'var(--hab-color-error)' : 'var(--hab-color-accent)'};text-align:center;`;
+      msg.textContent = text;
+      form.appendChild(msg);
+    }
+
+    function validateEmail(value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+    }
+
+    // Step 1: submit sends "email with code"
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const email = form.querySelector('[name="email"]');
-      const confirm = form.querySelector('[name="confirm"]');
+      clearErrors();
       let valid = true;
 
-      [email, confirm].forEach((el) => {
-        if (el.type === 'checkbox') el.parentElement.style.color = '';
-        else el.style.borderColor = '';
-      });
-
-      if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
-        email.style.borderColor = 'var(--hab-color-error)'; valid = false;
+      if (!validateEmail(emailField.value)) {
+        emailField.style.borderColor = 'var(--hab-color-error)';
+        showMessage('Digite um e-mail válido associado à sua conta.', 'error');
+        valid = false;
       }
-      if (!confirm.checked) {
-        confirm.parentElement.style.color = 'var(--hab-color-error)'; valid = false;
+      if (!confirmField.checked) {
+        confirmField.parentElement.style.color = 'var(--hab-color-error)';
+        if (valid) showMessage('Confirme que entende a irreversibilidade desta ação.', 'error');
+        valid = false;
       }
       if (!valid) return;
 
-      // TODO: Integrar com Supabase Edge Function para exclusão real
-      // await supabase.functions.invoke('delete-account', { body: { email, reason } });
+      // TODO: Integrar com Supabase Edge Function
+      // await supabase.functions.invoke('request-account-deletion', { body: { email: emailField.value.trim(), reason: reasonField.value } });
+      // O backend envia email com template account_deletion.html contendo código de confirmação
 
-      const btn = form.querySelector('button[type="submit"]');
-      const orig = btn.textContent;
-      btn.textContent = 'Solicitação recebida';
-      btn.disabled = true;
-      setTimeout(() => { btn.textContent = orig; btn.disabled = false; form.reset(); }, 4000);
+      const origText = submitBtn.textContent;
+      submitBtn.textContent = 'Enviando…';
+      submitBtn.disabled = true;
+
+      setTimeout(() => {
+        submitBtn.textContent = origText;
+        submitBtn.disabled = false;
+        showMessage(`Código de confirmação enviado para ${emailField.value.trim()}. Verifique sua caixa de entrada e confirme no aplicativo.`, 'success');
+      }, 1500);
+    });
+
+    // Real-time validation feedback
+    emailField.addEventListener('blur', () => {
+      if (emailField.value.trim() && !validateEmail(emailField.value)) {
+        emailField.style.borderColor = 'var(--hab-color-error)';
+      } else {
+        emailField.style.borderColor = '';
+      }
+    });
+
+    confirmField.addEventListener('change', () => {
+      confirmField.parentElement.style.color = '';
     });
   }
 

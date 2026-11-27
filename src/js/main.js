@@ -1,6 +1,6 @@
 /**
  * Hot Air Balloon Web — Main interactions
- * Scroll reveal (choreographed), form validation, active nav
+ * Scroll reveal (choreographed), form validation, active nav, nav scroll state
  */
 
 (function () {
@@ -30,6 +30,26 @@
     );
 
     elements.forEach((el) => observer.observe(el));
+  }
+
+  function initNavScroll() {
+    const nav = document.querySelector('.hab-nav');
+    if (!nav) return;
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          if (window.scrollY > 20) {
+            nav.classList.add('is-scrolled');
+          } else {
+            nav.classList.remove('is-scrolled');
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
   }
 
   function initContactForm() {
@@ -126,6 +146,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     initScrollReveal();
+    initNavScroll();
     initContactForm();
     initDeletionForm();
     initActiveNav();

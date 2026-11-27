@@ -121,6 +121,53 @@
     });
   }
 
+  function initDeleteAccountForm() {
+    const form = document.getElementById('delete-account-form');
+    if (!form) return;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = form.querySelector('[name="email"]');
+      const confirm = form.querySelector('[name="confirm"]');
+      let valid = true;
+
+      // Reset borders
+      [email, confirm].forEach((el) => {
+        if (el.type === 'checkbox') {
+          el.parentElement.style.color = '';
+        } else {
+          el.style.borderColor = '';
+        }
+      });
+
+      if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        email.style.borderColor = 'var(--hab-color-error)';
+        valid = false;
+      }
+
+      if (!confirm.checked) {
+        confirm.parentElement.style.color = 'var(--hab-color-error)';
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      // TODO: Integrar com Supabase Edge Function para exclusão real
+      // const response = await supabase.functions.invoke('delete-account', { body: { email, reason } });
+
+      const btn = form.querySelector('button[type="submit"]');
+      const originalText = btn.textContent;
+      btn.textContent = 'Solicitação recebida';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.disabled = false;
+        form.reset();
+      }, 4000);
+    });
+  }
+
   function initActiveNav() {
     const sections = document.querySelectorAll('section[id]');
     const links = document.querySelectorAll('.hab-nav__links a[href^="#"]');
@@ -149,6 +196,7 @@
     initNavScroll();
     initContactForm();
     initDeletionForm();
+    initDeleteAccountForm();
     initActiveNav();
   });
 })();

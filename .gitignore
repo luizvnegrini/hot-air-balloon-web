@@ -7,8 +7,20 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+*.iml
 
-# Node (se usar ferramentas de build locais)
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata
+*.g.dart
+*.freezed.dart
+*.gr.dart
+
+# Node
 node_modules/
 package-lock.json
 
@@ -29,3 +41,13 @@ npm-debug.log*
 *.key
 *.pem
 supabase-credentials.json
+
+# Agent / tooling artifacts
+.agents/
+ai-harness-local/
+skills-lock.json
+
+# Temp files
+terms_temp.html
+*.bak
+*.tmp

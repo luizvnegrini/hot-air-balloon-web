@@ -3,222 +3,229 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hot Air Balloon — Cada metro conta</title>
-  <meta name="description" content="O app definitivo para pilotos de balão. Competição e voo livre com gravação GPS e barômetro, mapa 3D com terreno, detecção automática de decolagem e pouso.">
-  <meta property="og:title" content="Hot Air Balloon — Cada metro conta">
-  <meta property="og:description" content="Precisão absoluta no ar. Gravação, telemetria em background, mapa 3D para competição e voo livre em um só app.">
+  <title>Hot Air Balloon — Precision at every altitude</title>
+  <meta name="description" content="1Hz GNSS. AGL to the meter. Zero drift under canopy. FAI Section 7D compliant scoring for competition pilots.">
+  <meta property="og:title" content="Hot Air Balloon — Precision at every altitude">
+  <meta property="og:description" content="1Hz GNSS. AGL to the meter. Zero drift under canopy. FAI Section 7D compliant scoring.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta name="theme-color" content="#1C1C1E">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/css/styles.css">
 </head>
 <body>
-  <a class="hab-skip-link" href="#main">Pular para o conteúdo</a>
-
-  <header class="hab-nav">
-    <div class="hab-nav__inner">
-      <a href="/" class="hab-nav__logo">
-        <img src="src/assets/logo-dark.jpeg" alt="Hot Air Balloon" class="hab-nav__logo-img">
+  <!-- Navigation -->
+  <header class="pom-nav">
+    <div class="pom-container pom-nav__inner">
+      <a href="/" class="pom-nav__logo">
+        <img src="src/assets/logo-dark.jpeg" alt="Hot Air Balloon" class="pom-nav__logo-img">
+        <span class="pom-nav__brand">Hot Air Balloon</span>
       </a>
-      <ul class="hab-nav__links">
-        <li><a href="#features">Recursos</a></li>
-        <li><a href="#competition">Competição</a></li>
-        <li><a href="contact.html">Contato</a></li>
-        <li><a href="privacy.html">Privacidade</a></li>
-      </ul>
+      <nav class="pom-nav__links">
+        <a href="#how">Como funciona</a>
+        <a href="#features">Recursos</a>
+        <a href="#contact">Contato</a>
+      </nav>
+      <button class="pom-nav__toggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="pom-nav__mobile">
+      <nav class="pom-nav__mobile-links">
+        <a href="#how">Como funciona</a>
+        <a href="#features">Recursos</a>
+        <a href="#contact">Contato</a>
+      </nav>
     </div>
   </header>
 
-  <main id="main">
+  <main>
     <!-- Hero -->
-    <section class="hab-hero">
-      <div class="hab-container hab-hero__content">
-        <span class="hab-hero__badge hab-reveal">Competição e voo livre</span>
-        <h1 class="hab-hero__title hab-reveal">Cada metro<br><span>conta.</span></h1>
-        <p class="hab-hero__subtitle hab-reveal">
-          Gravação de voo com GPS e barômetro, detecção automática de decolagem e pouso,
-          telemetria em background com tela bloqueada. Precisão absoluta no ar.
-        </p>
-        <div class="hab-hero__actions hab-reveal">
-          <a href="#features" class="hab-btn hab-btn--primary">Conhecer recursos</a>
-          <a href="#competition" class="hab-btn hab-btn--secondary">Competição</a>
-        </div>
-        <div class="hab-hero__metrics hab-reveal">
-          <div class="hab-hero__metric">
-            <span class="hab-hero__metric-value">1s</span>
-            <span class="hab-hero__metric-label">Intervalo GPS</span>
-          </div>
-          <div class="hab-hero__metric">
-            <span class="hab-hero__metric-value">3D</span>
-            <span class="hab-hero__metric-label">Mapa terreno</span>
-          </div>
-          <div class="hab-hero__metric">
-            <span class="hab-hero__metric-value">AGL</span>
-            <span class="hab-hero__metric-label">Altitude real</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Feature A: Detecção automática -->
-    <section id="features" class="hab-section">
-      <div class="hab-container">
-        <div class="hab-feature">
-          <div class="hab-feature__content hab-reveal">
-            <h2 class="hab-feature__title">Do solo ao ar, automaticamente</h2>
-            <p class="hab-feature__text">
-              Modo preflight com puck 3D no mapa. Detecção automática de decolagem quando
-              AGL ≥ 2m e climb > 0.4 m/s. A gravação inicia sem nenhum toque — você só precisa voar.
-            </p>
-          </div>
-          <div class="hab-feature__anim hab-reveal" data-anim="detection">
-            <canvas class="hab-anim-canvas" aria-hidden="true"></canvas>
-            <span class="hab-anim-label">Detecção ativa</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Feature B: Telemetria background -->
-    <section class="hab-section hab-section--alt">
-      <div class="hab-container">
-        <div class="hab-feature hab-feature--reverse">
-          <div class="hab-feature__content hab-reveal">
-            <h2 class="hab-feature__title">Tudo gravado, mesmo com tela bloqueada</h2>
-            <p class="hab-feature__text">
-              Foreground service nativo com wake lock. GPS, variômetro e posição da equipe
-              continuam gravando com telefone bloqueado ou app em background. Intervalo de 1s, sem perda de dados.
-            </p>
-          </div>
-          <div class="hab-feature__anim hab-reveal" data-anim="telemetry">
-            <canvas class="hab-anim-canvas" aria-hidden="true"></canvas>
-            <span class="hab-anim-label">REC 01:23:45</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Feature C: Mapa 3D -->
-    <section class="hab-section">
-      <div class="hab-container">
-        <div class="hab-feature">
-          <div class="hab-feature__content hab-reveal">
-            <h2 class="hab-feature__title">Mapa 3D com terreno real</h2>
-            <p class="hab-feature__text">
-              Terreno digital (DEM), sombras direcionais, modelos 3D, alvos declarados com altura.
-              Fita de rastro com altitude codificada por cor. Cinema na geometria do seu voo.
-            </p>
-          </div>
-          <div class="hab-feature__anim hab-reveal" data-anim="map3d">
-            <div class="hab-parallax" aria-hidden="true">
-              <div class="hab-parallax__layer hab-parallax__layer--back"></div>
-              <div class="hab-parallax__layer hab-parallax__layer--mid"></div>
-              <div class="hab-parallax__layer hab-parallax__layer--front"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Feature D: Equipe ao vivo -->
-    <section class="hab-section hab-section--alt">
-      <div class="hab-container">
-        <div class="hab-feature hab-feature--reverse">
-          <div class="hab-feature__content hab-reveal">
-            <h2 class="hab-feature__title">Equipe ao vivo no mapa</h2>
-            <p class="hab-feature__text">
-              Cada membro da equipe visível em tempo real com altitude AGL. Toque para navegar
-              até a posição de qualquer membro. Overlay de telemetria compartilhada entre piloto e crew.
-            </p>
-          </div>
-          <div class="hab-feature__anim hab-reveal" data-anim="team">
-            <canvas class="hab-anim-canvas" aria-hidden="true"></canvas>
-            <span class="hab-anim-label">3 membros ativos</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Feature E: Competição FAI -->
-    <section id="competition" class="hab-section">
-      <div class="hab-container">
-        <div class="hab-section__header">
-          <span class="hab-section__eyebrow hab-reveal">Competição</span>
-          <h2 class="hab-section__title hab-reveal">Modo competição</h2>
-          <p class="hab-section__desc hab-reveal">
-            Folha de tarefas com correção barométrica QNH, alvos PDG/JDG/HWZ, cilindros 3D configuráveis.
-            Relatórios exportáveis e prontos para validação em competições oficiais. Ideal também para voos livres com registro completo.
+    <section class="pom-hero">
+      <div class="pom-container pom-hero__layout">
+        <div class="pom-hero__content">
+          <h1 class="pom-hero__title">
+            Precisão em<br>
+            <span class="pom-hero__title-accent">cada altitude.</span>
+          </h1>
+          <p class="pom-hero__subtitle">
+            Sem dúvida. Sem atraso.
           </p>
-        </div>
-
-        <div class="hab-metrics-grid hab-reveal">
-          <div class="hab-metric-card">
-            <span class="hab-metric-card__value" data-counter="qnh">1013.25</span>
-            <span class="hab-metric-card__label">QNH hPa</span>
+          <p class="pom-hero__desc">
+            Hot Air Balloon entrega navegação de competição com precisão instrumental. 
+            GNSS 1Hz, altitude AGL metro a metro, scoring FAI Section 7D — tudo offline.
+          </p>
+          <div class="pom-hero__actions">
+            <a href="#how" class="pom-btn pom-btn--primary">Como funciona</a>
+            <a href="#contact" class="pom-btn pom-btn--secondary">Contato</a>
           </div>
-          <div class="hab-metric-card">
-            <span class="hab-metric-card__value" data-counter="targets">12</span>
-            <span class="hab-metric-card__label">Alvos ativos</span>
-          </div>
-          <div class="hab-metric-card">
-            <span class="hab-metric-card__value" data-counter="radius">500</span>
-            <span class="hab-metric-card__label">Raio (m)</span>
-          </div>
-          <div class="hab-metric-card">
-            <span class="hab-metric-card__value" data-counter="score">98.7</span>
-            <span class="hab-metric-card__label">Pontuação</span>
+          <div class="pom-hero__stores">
+            <a href="#" class="pom-store-badge" aria-label="Download on the App Store">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.68-.83 1.14-1.99 1.01-3.15-1.02.05-2.29.68-3.02 1.53-.67.78-1.26 2.04-1.1 3.16 1.14.09 2.31-.57 3.11-1.54z"/></svg>
+              <span>App Store</span>
+            </a>
+            <span class="pom-hero__android">Android em breve.</span>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Feature F: Offline -->
-    <section class="hab-section hab-section--alt">
-      <div class="hab-container">
-        <div class="hab-feature">
-          <div class="hab-feature__content hab-reveal">
-            <h2 class="hab-feature__title">Offline onde importa</h2>
-            <p class="hab-feature__text">
-              Voos muitas vezes são em área rural sem sinal. Empacote 30–80 km de mapa antes de decolar.
-              Tiles, terreno e alvos funcionam sem conexão. Quando o sinal voltar, sync automático.
-            </p>
-          </div>
-          <div class="hab-feature__anim hab-reveal" data-anim="offline">
-            <div class="hab-offline-indicator" aria-hidden="true">
-              <div class="hab-offline-indicator__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l22 22"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.56 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+        <div class="pom-hero__visual">
+          <!-- Animated splash screen — Hot Air Balloon -->
+          <div class="pom-splash">
+            <div class="pom-splash__phone">
+              <div class="pom-splash__screen">
+                <div class="pom-splash__bg"></div>
+                <!-- Animated balloon SVG -->
+                <svg class="pom-splash__balloon" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="envGrad" cx="50%" cy="30%" r="60%">
+                      <stop offset="0%" stop-color="#30D158" stop-opacity="0.3"/>
+                      <stop offset="100%" stop-color="#30D158" stop-opacity="0.05"/>
+                    </radialGradient>
+                    <filter id="glow">
+                      <feGaussianBlur stdDeviation="3" result="blur"/>
+                      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                  </defs>
+                  <!-- Envelope -->
+                  <path class="pom-balloon-env" d="M100 20 C60 20 30 55 30 100 C30 145 50 175 70 190 L75 195 L125 195 L130 190 C150 175 170 145 170 100 C170 55 140 20 100 20Z" stroke="#30D158" stroke-width="2" fill="url(#envGrad)" stroke-linecap="round"/>
+                  <!-- Panels -->
+                  <path d="M100 20 C90 60 85 120 88 190" stroke="#22D3EE" stroke-width="1" opacity="0.3" stroke-dasharray="4 3"/>
+                  <path d="M100 20 C110 60 115 120 112 190" stroke="#22D3EE" stroke-width="1" opacity="0.3" stroke-dasharray="4 3"/>
+                  <!-- Ropes -->
+                  <line x1="78" y1="195" x2="85" y2="225" stroke="#30D158" stroke-width="1" opacity="0.4"/>
+                  <line x1="122" y1="195" x2="115" y2="225" stroke="#30D158" stroke-width="1" opacity="0.4"/>
+                  <!-- Basket -->
+                  <rect x="83" y="225" width="34" height="20" rx="3" stroke="#30D158" stroke-width="1.5" fill="rgba(48,209,88,0.08)"/>
+                  <!-- Flame -->
+                  <ellipse class="pom-balloon-flame" cx="100" cy="210" rx="5" ry="10" fill="#FF9F0A" opacity="0.8" filter="url(#glow)"/>
+                </svg>
+                <!-- Splash text -->
+                <div class="pom-splash__text">
+                  <span class="pom-splash__app-name">Hot Air Balloon</span>
+                  <span class="pom-splash__tagline">Precision at every altitude</span>
+                </div>
+                <!-- Loading bar -->
+                <div class="pom-splash__loader">
+                  <div class="pom-splash__loader-bar"></div>
+                </div>
               </div>
-              <span class="hab-offline-indicator__status">Online</span>
-              <div class="hab-offline-indicator__bar"></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="hab-cta">
-      <div class="hab-container">
-        <h2 class="hab-cta__title hab-reveal">Pronto para decolar?</h2>
-        <p class="hab-cta__desc hab-reveal">
-          Disponível para iOS e Android. Baixe agora e voe com precisão, seja em competição ou voo livre.
-        </p>
-        <div class="hab-cta__actions hab-reveal">
-          <a href="#" class="hab-btn hab-btn--primary">App Store</a>
-          <a href="#" class="hab-btn hab-btn--secondary">Google Play</a>
+    <!-- How it works -->
+    <section id="how" class="pom-section">
+      <div class="pom-container">
+        <span class="pom-section__eyebrow">Como funciona</span>
+        <h2 class="pom-section__title">Três passos simples.</h2>
+        <div class="pom-steps">
+          <div class="pom-step">
+            <span class="pom-step__number">01</span>
+            <h3 class="pom-step__title">Configure sua prova.</h3>
+            <p class="pom-step__desc">
+              Defina targets, cilindros FAI e parâmetros da tarefa. 
+              Importe waypoints ou crie diretamente no mapa 3D.
+            </p>
+          </div>
+          <div class="pom-step">
+            <span class="pom-step__number">02</span>
+            <h3 class="pom-step__title">Voe com precisão instrumental.</h3>
+            <p class="pom-step__desc">
+              Telemetria em tempo real: VS, GS, track, QNH, FL. 
+              Bearing e ETA para cada target, atualizados a cada segundo.
+            </p>
+          </div>
+          <div class="pom-step">
+            <span class="pom-step__number">03</span>
+            <h3 class="pom-step__title">Tracking em tempo real.</h3>
+            <p class="pom-step__desc">
+              GNSS 1Hz com lock automático em turn-point a 300m. 
+              Telemetria ao vivo para equipe e organização.
+            </p>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Features / Private by design equivalent -->
+    <section id="features" class="pom-section pom-section--alt">
+      <div class="pom-container">
+        <span class="pom-section__eyebrow">Recursos</span>
+        <h2 class="pom-section__title">Feito para competição.</h2>
+        <div class="pom-features">
+          <div class="pom-feature">
+            <h3 class="pom-feature__title">GNSS 1Hz com validação FAI.</h3>
+            <p class="pom-feature__desc">
+              Lock automático em turn-point a 300m. GPS valida contra cilindro FAI. 
+              Sem falso positivo.
+            </p>
+          </div>
+          <div class="pom-feature">
+            <h3 class="pom-feature__title">Mapa 3D com terreno.</h3>
+            <p class="pom-feature__desc">
+              Voe pelo contorno, não pela carta. Overlay com elevação. 
+              Altitude AGL precisa metro a metro.
+            </p>
+          </div>
+          <div class="pom-feature">
+            <h3 class="pom-feature__title">Modo 100% offline.</h3>
+            <p class="pom-feature__desc">
+              Mapas, waypoints, telemetria — tudo cacheado antes da decolagem. 
+              Sem sinal? Sem problema.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="pom-section">
+      <div class="pom-container">
+        <span class="pom-section__eyebrow">Contato</span>
+        <h2 class="pom-section__title">Tem uma pergunta? Fale conosco.</h2>
+        <p class="pom-section__desc">Dúvidas, feedback ou imprensa — queremos ouvir você.</p>
+        <form class="pom-contact-form" id="contactForm" novalidate>
+          <div class="pom-form-group">
+            <label for="contactName" class="pom-form-label">Nome</label>
+            <input type="text" id="contactName" name="name" class="pom-form-input" required autocomplete="name">
+          </div>
+          <div class="pom-form-group">
+            <label for="contactEmail" class="pom-form-label">E-mail</label>
+            <input type="email" id="contactEmail" name="email" class="pom-form-input" required autocomplete="email">
+          </div>
+          <div class="pom-form-group">
+            <label for="contactMessage" class="pom-form-label">Mensagem</label>
+            <textarea id="contactMessage" name="message" class="pom-form-textarea" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="pom-btn pom-btn--primary pom-btn--full" id="contactSubmit">
+            Enviar mensagem
+          </button>
+          <p class="pom-form-status" id="contactStatus" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer class="hab-footer">
-    <div class="hab-footer__inner">
-      <p class="hab-footer__text">© 2026 Hot Air Balloon. Todos os direitos reservados.</p>
-      <ul class="hab-footer__links">
-        <li><a href="privacy.html">Política de Privacidade</a></li>
-        <li><a href="contact.html">Contato</a></li>
-        <li><a href="delete-account.html" class="hab-footer__link--discrete">Excluir minha conta</a></li>
-      </ul>
+  <!-- Footer -->
+  <footer class="pom-footer">
+    <div class="pom-container">
+      <div class="pom-footer__inner">
+        <div class="pom-footer__brand">
+          <img src="src/assets/logo-dark.jpeg" alt="Hot Air Balloon" class="pom-footer__logo">
+          <p class="pom-footer__tagline">Instrument-grade precision</p>
+        </div>
+        
+      </div>
+      <div class="pom-footer__bottom">
+        <p>&copy; 2026 Hot Air Balloon. Todos os direitos reservados.</p>
+        <div class="pom-footer__legal">
+          <a href="terms.html">Privacidade</a>
+          <a href="delete-account.html">Excluir conta</a>
+        </div>
+      </div>
     </div>
   </footer>
 

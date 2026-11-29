@@ -3,110 +3,204 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Excluir conta — Hot Air Balloon</title>
-  <meta name="description" content="Solicite a exclusão permanente da sua conta Hot Air Balloon. Em conformidade com LGPD e GDPR.">
-  <meta name="theme-color" content="#1C1C1E">
-  <link rel="stylesheet" href="src/css/styles.css">
+  <title>Excluir sua conta Hot Air Balloon | Hot Air Balloon</title>
+  <meta name="description" content="Como excluir sua conta Hot Air Balloon e o que acontece com seus dados.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0A0A0A;
+      color: #E5E5E5;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid #1F1F1F;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #A3A3A3;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #FFFFFF;
+    }
+
+    main {
+      padding: 80px 0 120px;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      color: #FFFFFF;
+    }
+
+    .lead {
+      font-size: 18px;
+      color: #A3A3A3;
+      margin-bottom: 48px;
+      max-width: 640px;
+    }
+
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      margin-top: 64px;
+      margin-bottom: 20px;
+      color: #FFFFFF;
+    }
+
+    p {
+      margin-bottom: 20px;
+      color: #D4D4D4;
+    }
+
+    ol, ul {
+      margin-bottom: 20px;
+      padding-left: 24px;
+      color: #D4D4D4;
+    }
+
+    li {
+      margin-bottom: 12px;
+    }
+
+    strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    a {
+      color: #3B82F6;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    a:hover {
+      color: #60A5FA;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 36px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+
+      .nav-links {
+        gap: 20px;
+      }
+
+      main {
+        padding: 60px 0 80px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <a class="hab-skip-link" href="#main">Pular para o conteúdo</a>
-
-  <header class="hab-nav">
-    <div class="hab-nav__inner">
-      <a href="/" class="hab-nav__logo">
-        <img src="src/assets/logo-dark.jpeg" alt="Hot Air Balloon" class="hab-nav__logo-img">
-      </a>
-      <ul class="hab-nav__links">
-        <li><a href="index.html#features">Recursos</a></li>
-        <li><a href="index.html#about">Sobre</a></li>
-        <li><a href="contact.html">Contato</a></li>
-        <li><a href="privacy.html">Privacidade</a></li>
-      </ul>
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <a href="/" class="logo">Hot Air Balloon</a>
+        <ul class="nav-links">
+          <li><a href="/#features">Recursos</a></li>
+          <li><a href="/#about">Sobre</a></li>
+          <li><a href="/contact.html">Contato</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hab-page-header">
-      <div class="hab-container">
-        <h1 class="hab-page-header__title hab-reveal">Excluir minha conta</h1>
-        <p class="hab-page-header__desc hab-reveal">
-          Esta ação é permanente e irreversível. Todos os seus dados serão removidos dos nossos servidores em até 30 dias.
-        </p>
-      </div>
-    </section>
+  <main>
+    <div class="container">
+      <h1>Excluir sua conta Hot Air Balloon</h1>
+      <p class="lead">Esta página explica como excluir sua conta Hot Air Balloon e os dados vinculados a ela.</p>
 
-    <section class="hab-section">
-      <div class="hab-container hab-delete-container">
-        <!-- Warning card -->
-        <div class="hab-delete-warning hab-reveal">
-          <svg class="hab-delete-warning__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-            <line x1="12" y1="9" x2="12" y2="13"/>
-            <line x1="12" y1="17" x2="12.01" y2="17"/>
-          </svg>
-          <div class="hab-delete-warning__content">
-            <h3 class="hab-delete-warning__title">Antes de continuar</h3>
-            <ul class="hab-delete-warning__list">
-              <li>Todos os voos gravados serão excluídos permanentemente</li>
-              <li>Dados de equipe e compartilhamentos serão revogados</li>
-              <li>Sua conta não poderá ser recuperada após a exclusão</li>
-              <li>O processo pode levar até 30 dias para conclusão</li>
-            </ul>
-          </div>
-        </div>
+      <h2>Excluir sua conta no app</h2>
+      <ol>
+        <li>Abra o Hot Air Balloon e faça login.</li>
+        <li>Vá para Configurações.</li>
+        <li>Toque em "Excluir conta" e confirme.</li>
+      </ol>
+      <p>Sua conta é fechada e você é desconectado.</p>
 
-        <!-- Form -->
-        <form id="delete-account-form" class="hab-form hab-reveal" novalidate>
-          <div class="hab-field">
-            <label for="delete-email">E-mail da conta</label>
-            <input type="email" id="delete-email" name="email" class="hab-input" required autocomplete="email" placeholder="E-mail associado à sua conta">
-            <span class="hab-field__hint">Digite o e-mail exato usado no cadastro para confirmar sua identidade.</span>
-          </div>
+      <h2>Solicitar exclusão sem o app</h2>
+      <p>Se você não conseguir usar o app, envie uma solicitação através do nosso <a href="/contact.html">formulário de contato</a> com o número de telefone ou e-mail da sua conta. Verificamos sua identidade antes de excluir qualquer coisa.</p>
 
-          <div class="hab-field">
-            <label for="delete-reason">Motivo da exclusão (opcional)</label>
-            <select id="delete-reason" name="reason" class="hab-input hab-select">
-              <option value="">Selecione um motivo</option>
-              <option value="not-using">Não uso mais o app</option>
-              <option value="privacy">Preocupações com privacidade</option>
-              <option value="switching">Mudando para outro serviço</option>
-              <option value="duplicate">Conta duplicada</option>
-              <option value="other">Outro motivo</option>
-            </select>
-          </div>
-
-          <div class="hab-field">
-            <label class="hab-checkbox">
-              <input type="checkbox" name="confirm" required>
-              <span>Confirmo que desejo excluir permanentemente minha conta e todos os dados associados. Entendo que esta ação é irreversível.</span>
-            </label>
-          </div>
-
-          <div class="hab-form__actions">
-            <button type="submit" class="hab-btn hab-btn--danger">Excluir minha conta</button>
-            <a href="index.html" class="hab-btn hab-btn--secondary">Cancelar</a>
-          </div>
-        </form>
-
-        <!-- Help text -->
-        <p class="hab-delete-help hab-reveal">
-          Tem dúvidas ou precisa de ajuda? Entre em contato pelo <a href="contact.html">formulário de contato</a>.
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="hab-footer">
-    <div class="hab-footer__inner">
-      <p class="hab-footer__text">© 2026 Hot Air Balloon. Todos os direitos reservados.</p>
-      <ul class="hab-footer__links">
-        <li><a href="privacy.html">Política de Privacidade</a></li>
-        <li><a href="contact.html">Contato</a></li>
-        <li><a href="delete-account.html" class="hab-footer__link--discrete">Excluir minha conta</a></li>
+      <h2>O que acontece com seus dados</h2>
+      <p>Após a exclusão da conta:</p>
+      <ul>
+        <li><strong>Dados de perfil:</strong> removidos imediatamente.</li>
+        <li><strong>Histórico de voos:</strong> mantido por 30 dias para fins de auditoria de competição, depois excluído permanentemente.</li>
+        <li><strong>Dados de localização:</strong> removidos junto com o histórico de voos.</li>
+        <li><strong>Backup e logs:</strong> removidos em até 90 dias conforme políticas de retenção do sistema.</li>
       </ul>
-    </div>
-  </footer>
 
-  <script src="src/js/main.js"></script>
+      <h2>Dados que mantemos</h2>
+      <p>Podemos reter dados mínimos para:</p>
+      <ul>
+        <li>Cumprir obrigações legais (LGPD, GDPR).</li>
+        <li>Resolver disputas e aplicar nossos termos.</li>
+        <li>Prevenir fraudes e abusos.</li>
+      </ul>
+
+      <h2>Cancelamento de inscrições em competições</h2>
+      <p>A exclusão da conta não cancela automaticamente inscrições em competições ativas. Entre em contato com a organização do evento para cancelar sua participação antes de excluir a conta.</p>
+
+      <h2>Reativação</h2>
+      <p>Contas excluídas não podem ser reativadas. Se você mudar de ideia, precisará criar uma nova conta.</p>
+
+      <h2>Perguntas?</h2>
+      <p>Entre em contato conosco através do <a href="/contact.html">formulário de contato</a> ou envie um e-mail para <a href="mailto:teamhotairballoon@gmail.com">teamhotairballoon@gmail.com</a>.</p>
+    </div>
+  </main>
 </body>
 </html>

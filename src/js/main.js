@@ -173,10 +173,10 @@ function showStatus(el, message, type) {
     var navInners = document.querySelectorAll('.pom-nav__inner')
     for (var i = 0; i < navInners.length; i++) {
       var nav = navInners[i]
-      if (nav.querySelector('.pom-lang-selector')) continue
+      if (nav.querySelector('.hab-lang-selector')) continue
 
       var selector = document.createElement('div')
-      selector.className = 'pom-lang-selector'
+      selector.className = 'hab-lang-selector'
       selector.setAttribute('role', 'group')
       selector.setAttribute('aria-label', 'Language')
 

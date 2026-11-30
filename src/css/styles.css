@@ -61,7 +61,75 @@ a:hover { opacity: 0.7; }
   height: 64px;
 }
 
+<<<<<<< Updated upstream
 .pom-nav__logo {
+=======
+@media (min-width: 768px) {
+  .hab-nav__inner { padding: 0 var(--hab-space-8); }
+}
+
+.hab-nav__logo {
+  font-size: var(--hab-font-size-lg);
+  font-weight: 700;
+  color: var(--hab-color-text-primary);
+  letter-spacing: -0.02em;
+}
+.hab-nav__logo:hover { color: var(--hab-color-accent); }
+
+.hab-nav__links {
+  display: none;
+  list-style: none;
+  gap: var(--hab-space-6);
+}
+
+.hab-nav__links a {
+  color: var(--hab-color-text-secondary);
+  font-size: var(--hab-font-size-sm);
+  font-weight: 500;
+  transition: color var(--hab-transition-fast);
+}
+.hab-nav__links a:hover,
+.hab-nav__links a.active { color: var(--hab-color-accent); }
+
+/* Language selector */
+.hab-lang-selector {
+  display: flex;
+  align-items: center;
+  gap: var(--hab-space-1);
+  margin-left: var(--hab-space-4);
+}
+
+.hab-lang-selector button {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--hab-color-text-secondary);
+  font-size: var(--hab-font-size-xs);
+  font-weight: 500;
+  padding: var(--hab-space-1) var(--hab-space-2);
+  border-radius: var(--hab-radius-sm);
+  cursor: pointer;
+  transition: all var(--hab-transition-fast);
+  font-family: var(--hab-font-family);
+}
+
+.hab-lang-selector button:hover {
+  color: var(--hab-color-text-primary);
+}
+
+.hab-lang-selector button.is-active {
+  color: var(--hab-color-accent);
+  border-color: var(--hab-color-accent-subtle);
+  background: var(--hab-color-accent-subtle);
+}
+
+@media (min-width: 768px) {
+  .hab-nav__links { display: flex; }
+}
+
+/* --- Hero --- */
+.hab-hero {
+  position: relative;
+>>>>>>> Stashed changes
   display: flex;
   align-items: center;
   gap: 10px;

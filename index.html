@@ -17,23 +17,23 @@
 </head>
 <body>
 <!-- Navigation -->
-  <header class="pom-nav">
-    <div class="pom-container pom-nav__inner">
-      <a href="index.html" class="pom-nav__logo">
-        <img src="src/assets/logo-dark.jpeg" alt="Hot Air Balloon" class="pom-nav__logo-img">
-        <span class="pom-nav__brand">Hot Air Balloon</span>
+  <header class="hab-nav">
+    <div class="hab-container hab-nav__inner">
+      <a href="index.html" class="hab-nav__logo">
+        <img src="src/assets/logo-dark.jpeg" alt="Hot Air Balloon" class="hab-nav__logo-img">
+        <span class="hab-nav__brand">Hot Air Balloon</span>
       </a>
-      <nav class="pom-nav__links">
+      <nav class="hab-nav__links">
         <a href="#how">Como funciona</a>
         <a href="#features">Recursos</a>
         <a href="#contact">Contato</a>
       </nav>
-      <button class="pom-nav__toggle" aria-label="Menu" aria-expanded="false">
+      <button class="hab-nav__toggle" aria-label="Menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
-    <div class="pom-nav__mobile">
-      <nav class="pom-nav__mobile-links">
+    <div class="hab-nav__mobile">
+      <nav class="hab-nav__mobile-links">
         <a href="#how">Como funciona</a>
         <a href="#features">Recursos</a>
         <a href="#contact">Contato</a>
@@ -43,71 +43,48 @@
 
   <main>
     <!-- Hero -->
-    <section class="pom-hero">
-      <div class="pom-container pom-hero__layout">
-        <div class="pom-hero__content">
-          <h1 class="pom-hero__title">
+    <section class="hab-hero">
+      <div class="hab-container hab-hero__layout">
+        <div class="hab-hero__content">
+          <h1 class="hab-hero__title">
             Precisão em<br>
-            <span class="pom-hero__title-accent">cada altitude.</span>
+            <span class="hab-hero__title-accent">cada altitude.</span>
           </h1>
-          <p class="pom-hero__subtitle">
+          <p class="hab-hero__subtitle">
             Sem dúvida. Sem atraso.
           </p>
-          <p class="pom-hero__desc">
+          <p class="hab-hero__desc">
             Hot Air Balloon entrega navegação de competição com precisão instrumental. 
             GNSS 1Hz, altitude AGL metro a metro, scoring FAI Section 7D — tudo offline.
           </p>
-          <div class="pom-hero__actions">
-            <a href="#how" class="pom-btn pom-btn--primary">Como funciona</a>
-            <a href="#contact" class="pom-btn pom-btn--secondary">Contato</a>
+          <div class="hab-hero__actions">
+            <a href="#how" class="hab-btn hab-btn--primary">Como funciona</a>
+            <a href="#contact" class="hab-btn hab-btn--secondary">Contato</a>
           </div>
-          <div class="pom-hero__stores">
-            <a href="#" class="pom-store-badge" aria-label="Download on the App Store">
+          <div class="hab-hero__stores">
+            <a href="#" class="hab-store-badge" aria-label="Download on the App Store">
               <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.68-.83 1.14-1.99 1.01-3.15-1.02.05-2.29.68-3.02 1.53-.67.78-1.26 2.04-1.1 3.16 1.14.09 2.31-.57 3.11-1.54z"/></svg>
               <span>App Store</span>
             </a>
-            <span class="pom-hero__android">Android em breve.</span>
+            <span class="hab-hero__android">Android em breve.</span>
           </div>
         </div>
-        <div class="pom-hero__visual">
+        <div class="hab-hero__visual">
           <!-- Animated splash screen — Hot Air Balloon -->
-          <div class="pom-splash">
-            <div class="pom-splash__phone">
-              <div class="pom-splash__screen">
-                <div class="pom-splash__bg"></div>
-                <!-- Animated balloon SVG -->
-                <svg class="pom-splash__balloon" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <radialGradient id="envGrad" cx="50%" cy="30%" r="60%">
-                      <stop offset="0%" stop-color="#30D158" stop-opacity="0.3"/>
-                      <stop offset="100%" stop-color="#30D158" stop-opacity="0.05"/>
-                    </radialGradient>
-                    <filter id="glow">
-                      <feGaussianBlur stdDeviation="3" result="blur"/>
-                      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                    </filter>
-                  </defs>
-                  <!-- Envelope -->
-                  <path class="pom-balloon-env" d="M100 20 C60 20 30 55 30 100 C30 145 50 175 70 190 L75 195 L125 195 L130 190 C150 175 170 145 170 100 C170 55 140 20 100 20Z" stroke="#30D158" stroke-width="2" fill="url(#envGrad)" stroke-linecap="round"/>
-                  <!-- Panels -->
-                  <path d="M100 20 C90 60 85 120 88 190" stroke="#22D3EE" stroke-width="1" opacity="0.3" stroke-dasharray="4 3"/>
-                  <path d="M100 20 C110 60 115 120 112 190" stroke="#22D3EE" stroke-width="1" opacity="0.3" stroke-dasharray="4 3"/>
-                  <!-- Ropes -->
-                  <line x1="78" y1="195" x2="85" y2="225" stroke="#30D158" stroke-width="1" opacity="0.4"/>
-                  <line x1="122" y1="195" x2="115" y2="225" stroke="#30D158" stroke-width="1" opacity="0.4"/>
-                  <!-- Basket -->
-                  <rect x="83" y="225" width="34" height="20" rx="3" stroke="#30D158" stroke-width="1.5" fill="rgba(48,209,88,0.08)"/>
-                  <!-- Flame -->
-                  <ellipse class="pom-balloon-flame" cx="100" cy="210" rx="5" ry="10" fill="#FF9F0A" opacity="0.8" filter="url(#glow)"/>
-                </svg>
+          <div class="hab-splash">
+            <div class="hab-splash__phone">
+              <div class="hab-splash__screen">
+                <div class="hab-splash__bg"></div>
+                <!-- Project logo -->
+                <img class="hab-splash__logo" src="src/assets/logo-dark.jpeg" alt="Hot Air Balloon">
                 <!-- Splash text -->
-                <div class="pom-splash__text">
-                  <span class="pom-splash__app-name">Hot Air Balloon</span>
-                  <span class="pom-splash__tagline">Precision at every altitude</span>
+                <div class="hab-splash__text">
+                  <span class="hab-splash__app-name">Hot Air Balloon</span>
+                  <span class="hab-splash__tagline">Precision at every altitude</span>
                 </div>
                 <!-- Loading bar -->
-                <div class="pom-splash__loader">
-                  <div class="pom-splash__loader-bar"></div>
+                <div class="hab-splash__loader">
+                  <div class="hab-splash__loader-bar"></div>
                 </div>
               </div>
             </div>
@@ -117,31 +94,31 @@
     </section>
 
     <!-- How it works -->
-    <section id="how" class="pom-section">
-      <div class="pom-container">
-        <span class="pom-section__eyebrow">Como funciona</span>
-        <h2 class="pom-section__title">Três passos simples.</h2>
-        <div class="pom-steps">
-          <div class="pom-step">
-            <span class="pom-step__number">01</span>
-            <h3 class="pom-step__title">Configure sua prova.</h3>
-            <p class="pom-step__desc">
+    <section id="how" class="hab-section">
+      <div class="hab-container">
+        <span class="hab-section__eyebrow">Como funciona</span>
+        <h2 class="hab-section__title">Três passos simples.</h2>
+        <div class="hab-steps">
+          <div class="hab-step">
+            <span class="hab-step__number">01</span>
+            <h3 class="hab-step__title">Configure sua prova.</h3>
+            <p class="hab-step__desc">
               Defina targets, cilindros FAI e parâmetros da tarefa. 
               Importe waypoints ou crie diretamente no mapa 3D.
             </p>
           </div>
-          <div class="pom-step">
-            <span class="pom-step__number">02</span>
-            <h3 class="pom-step__title">Voe com precisão instrumental.</h3>
-            <p class="pom-step__desc">
+          <div class="hab-step">
+            <span class="hab-step__number">02</span>
+            <h3 class="hab-step__title">Voe com precisão instrumental.</h3>
+            <p class="hab-step__desc">
               Telemetria em tempo real: VS, GS, track, QNH, FL. 
               Bearing e ETA para cada target, atualizados a cada segundo.
             </p>
           </div>
-          <div class="pom-step">
-            <span class="pom-step__number">03</span>
-            <h3 class="pom-step__title">Tracking em tempo real.</h3>
-            <p class="pom-step__desc">
+          <div class="hab-step">
+            <span class="hab-step__number">03</span>
+            <h3 class="hab-step__title">Tracking em tempo real.</h3>
+            <p class="hab-step__desc">
               GNSS 1Hz com lock automático em turn-point a 300m. 
               Telemetria ao vivo para equipe e organização.
             </p>
@@ -151,28 +128,28 @@
     </section>
 
     <!-- Features / Private by design equivalent -->
-    <section id="features" class="pom-section pom-section--alt">
-      <div class="pom-container">
-        <span class="pom-section__eyebrow">Recursos</span>
-        <h2 class="pom-section__title">Feito para competição.</h2>
-        <div class="pom-features">
-          <div class="pom-feature">
-            <h3 class="pom-feature__title">GNSS 1Hz com validação FAI.</h3>
-            <p class="pom-feature__desc">
+    <section id="features" class="hab-section hab-section--alt">
+      <div class="hab-container">
+        <span class="hab-section__eyebrow">Recursos</span>
+        <h2 class="hab-section__title">Feito para competição.</h2>
+        <div class="hab-features">
+          <div class="hab-feature">
+            <h3 class="hab-feature__title">GNSS 1Hz com validação FAI.</h3>
+            <p class="hab-feature__desc">
               Lock automático em turn-point a 300m. GPS valida contra cilindro FAI. 
               Sem falso positivo.
             </p>
           </div>
-          <div class="pom-feature">
-            <h3 class="pom-feature__title">Mapa 3D com terreno.</h3>
-            <p class="pom-feature__desc">
+          <div class="hab-feature">
+            <h3 class="hab-feature__title">Mapa 3D com terreno.</h3>
+            <p class="hab-feature__desc">
               Voe pelo contorno, não pela carta. Overlay com elevação. 
               Altitude AGL precisa metro a metro.
             </p>
           </div>
-          <div class="pom-feature">
-            <h3 class="pom-feature__title">Modo 100% offline.</h3>
-            <p class="pom-feature__desc">
+          <div class="hab-feature">
+            <h3 class="hab-feature__title">Modo 100% offline.</h3>
+            <p class="hab-feature__desc">
               Mapas, waypoints, telemetria — tudo cacheado antes da decolagem. 
               Sem sinal? Sem problema.
             </p>
@@ -182,46 +159,46 @@
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="pom-section">
-      <div class="pom-container">
-        <span class="pom-section__eyebrow">Contato</span>
-        <h2 class="pom-section__title">Tem uma pergunta? Fale conosco.</h2>
-        <p class="pom-section__desc">Dúvidas, feedback ou imprensa — queremos ouvir você.</p>
-        <form class="pom-contact-form" id="contactForm" novalidate>
-          <div class="pom-form-group">
-            <label for="contactName" class="pom-form-label">Nome</label>
-            <input type="text" id="contactName" name="name" class="pom-form-input" required autocomplete="name">
+    <section id="contact" class="hab-section">
+      <div class="hab-container">
+        <span class="hab-section__eyebrow">Contato</span>
+        <h2 class="hab-section__title">Tem uma pergunta? Fale conosco.</h2>
+        <p class="hab-section__desc">Dúvidas, feedback ou imprensa — queremos ouvir você.</p>
+        <form class="hab-contact-form" id="contactForm" novalidate>
+          <div class="hab-form-group">
+            <label for="contactName" class="hab-form-label">Nome</label>
+            <input type="text" id="contactName" name="name" class="hab-form-input" required autocomplete="name">
           </div>
-          <div class="pom-form-group">
-            <label for="contactEmail" class="pom-form-label">E-mail</label>
-            <input type="email" id="contactEmail" name="email" class="pom-form-input" required autocomplete="email">
+          <div class="hab-form-group">
+            <label for="contactEmail" class="hab-form-label">E-mail</label>
+            <input type="email" id="contactEmail" name="email" class="hab-form-input" required autocomplete="email">
           </div>
-          <div class="pom-form-group">
-            <label for="contactMessage" class="pom-form-label">Mensagem</label>
-            <textarea id="contactMessage" name="message" class="pom-form-textarea" rows="5" required></textarea>
+          <div class="hab-form-group">
+            <label for="contactMessage" class="hab-form-label">Mensagem</label>
+            <textarea id="contactMessage" name="message" class="hab-form-textarea" rows="5" required></textarea>
           </div>
-          <button type="submit" class="pom-btn pom-btn--primary pom-btn--full" id="contactSubmit">
+          <button type="submit" class="hab-btn hab-btn--primary hab-btn--full" id="contactSubmit">
             Enviar mensagem
           </button>
-          <p class="pom-form-status" id="contactStatus" role="status" aria-live="polite"></p>
+          <p class="hab-form-status" id="contactStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
-  <footer class="pom-footer">
-    <div class="pom-container">
-      <div class="pom-footer__inner">
-        <div class="pom-footer__brand">
-          <img src="src/assets/logo-dark.jpeg" alt="Hot Air Balloon" class="pom-footer__logo">
-          <p class="pom-footer__tagline">Instrument-grade precision</p>
+  <footer class="hab-footer">
+    <div class="hab-container">
+      <div class="hab-footer__inner">
+        <div class="hab-footer__brand">
+          <img src="src/assets/logo-dark.jpeg" alt="Hot Air Balloon" class="hab-footer__logo">
+          <p class="hab-footer__tagline">Instrument-grade precision</p>
         </div>
         
       </div>
-      <div class="pom-footer__bottom">
+      <div class="hab-footer__bottom">
         <p>&copy; 2026 Hot Air Balloon. Todos os direitos reservados.</p>
-        <div class="pom-footer__legal">
+        <div class="hab-footer__legal">
           <a href="terms.html">Privacidade</a>
           <a href="delete-account.html">Excluir conta</a>
         </div>

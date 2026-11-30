@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 /* ============================================
  Hot Air Balloon — Main JS
  PicsOfMe clone style with functional forms
@@ -106,3 +107,235 @@ function showStatus(el, message, type) {
   if (type === 'success') el.classList.add('pom-form-status--success')
   if (type === 'error') el.classList.add('pom-form-status--error')
 }
+=======
+/**
+ * Hot Air Balloon Web — Main interactions
+ * Scroll reveal, form validation, smooth nav, language selector
+ */
+
+(function () {
+  'use strict';
+
+  // --- Language selector with auto-redirect (runs before DOMContentLoaded) ---
+  var STORAGE_KEY = 'hab-lang';
+  var DEFAULT_LANG = 'en';
+  var SUPPORTED = ['en', 'pt'];
+
+  // Page mapping: base filename (no .html) -> { en: file, pt: file }
+  var PAGE_MAP = {
+    'index':            { en: 'index-en.html',        pt: 'index.html' },
+    'index-en':         { en: 'index-en.html',        pt: 'index.html' },
+    'contact':          { en: 'contact-en.html',      pt: 'contact.html' },
+    'contact-en':       { en: 'contact-en.html',      pt: 'contact.html' },
+    'privacy':          { en: 'privacy.html',         pt: 'privacy-pt.html' },
+    'privacy-en':       { en: 'privacy.html',         pt: 'privacy-pt.html' },
+    'privacy-pt':       { en: 'privacy.html',         pt: 'privacy-pt.html' },
+    'terms':            { en: 'terms-en.html',        pt: 'terms.html' },
+    'terms-en':         { en: 'terms-en.html',        pt: 'terms.html' },
+    'delete-account':   { en: 'delete-account-en.html', pt: 'delete-account.html' },
+    'delete-account-en':{ en: 'delete-account-en.html', pt: 'delete-account.html' }
+  };
+
+  function getLang() {
+    var stored = localStorage.getItem(STORAGE_KEY);
+    return stored && SUPPORTED.indexOf(stored) !== -1 ? stored : DEFAULT_LANG;
+  }
+
+  function getPageBase() {
+    var path = window.location.pathname;
+    var file = path.split('/').pop() || 'index.html';
+    return file.replace(/\.html$/, '') || 'index';
+  }
+
+  function redirectToLang(lang) {
+    var base = getPageBase();
+    var mapping = PAGE_MAP[base];
+    if (!mapping) return;
+    var target = mapping[lang];
+    if (!target) return;
+    var parts = window.location.pathname.split('/');
+    parts[parts.length - 1] = target;
+    var newPath = parts.join('/');
+    if (newPath !== window.location.pathname) {
+      window.location.replace(newPath + window.location.hash);
+    }
+  }
+
+  // Auto-redirect on page load (before DOM ready)
+  var currentLang = getLang();
+  redirectToLang(currentLang);
+
+  // Expose API for the selector buttons
+  window._habLang = {
+    getLang: getLang,
+    setLang: function (lang) {
+      if (SUPPORTED.indexOf(lang) === -1) return;
+      localStorage.setItem(STORAGE_KEY, lang);
+      redirectToLang(lang);
+    },
+    SUPPORTED: SUPPORTED
+  };
+
+  // --- Scroll reveal via IntersectionObserver ---
+  function initScrollReveal() {
+    var elements = document.querySelectorAll('.hab-reveal');
+    if (!elements.length) return;
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    elements.forEach(function (el) { observer.observe(el); });
+  }
+
+  // --- Contact form validation ---
+  function initContactForm() {
+    var form = document.getElementById('contact-form');
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = form.querySelector('[name="name"]');
+      var email = form.querySelector('[name="email"]');
+      var message = form.querySelector('[name="message"]');
+      var valid = true;
+
+      [name, email, message].forEach(function (field) {
+        field.style.borderColor = '';
+      });
+
+      if (!name.value.trim()) {
+        name.style.borderColor = 'var(--hab-color-error)';
+        valid = false;
+      }
+
+      if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        email.style.borderColor = 'var(--hab-color-error)';
+        valid = false;
+      }
+
+      if (!message.value.trim()) {
+        message.style.borderColor = 'var(--hab-color-error)';
+        valid = false;
+      }
+
+      if (valid) {
+        var btn = form.querySelector('button[type="submit"]');
+        var originalText = btn.textContent;
+        var langApi = window._habLang;
+        var lang = langApi ? langApi.getLang() : 'en';
+        btn.textContent = lang === 'pt' ? 'Enviado!' : 'Sent!';
+        btn.disabled = true;
+        setTimeout(function () {
+          btn.textContent = originalText;
+          btn.disabled = false;
+          form.reset();
+        }, 3000);
+      }
+    });
+  }
+
+  // --- Data deletion form ---
+  function initDeletionForm() {
+    var form = document.getElementById('deletion-form');
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = form.querySelector('[name="email"]');
+      var confirm = form.querySelector('[name="confirm"]');
+
+      if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        email.style.borderColor = 'var(--hab-color-error)';
+        return;
+      }
+
+      if (!confirm.checked) {
+        confirm.parentElement.style.color = 'var(--hab-color-error)';
+        return;
+      }
+
+      var btn = form.querySelector('button[type="submit"]');
+      var langApi = window._habLang;
+      var lang = langApi ? langApi.getLang() : 'en';
+      btn.textContent = lang === 'pt' ? 'Solicitação enviada' : 'Request sent';
+      btn.disabled = true;
+    });
+  }
+
+  // --- Active nav link on scroll ---
+  function initActiveNav() {
+    var sections = document.querySelectorAll('section[id]');
+    var links = document.querySelectorAll('.hab-nav__links a[href^="#"]');
+    if (!sections.length || !links.length) return;
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            links.forEach(function (link) { link.style.color = ''; });
+            var active = document.querySelector(
+              '.hab-nav__links a[href="#' + entry.target.id + '"]'
+            );
+            if (active) active.style.color = 'var(--hab-color-accent)';
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    sections.forEach(function (section) { observer.observe(section); });
+  }
+
+  // --- Language selector UI injection ---
+  function initLanguageSelector() {
+    var langApi = window._habLang;
+    if (!langApi) return;
+
+    var lang = langApi.getLang();
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+
+    var navInners = document.querySelectorAll('.hab-nav__inner');
+    for (var i = 0; i < navInners.length; i++) {
+      var nav = navInners[i];
+      if (nav.querySelector('.hab-lang-selector')) continue;
+
+      var selector = document.createElement('div');
+      selector.className = 'hab-lang-selector';
+      selector.setAttribute('role', 'group');
+      selector.setAttribute('aria-label', 'Language');
+
+      for (var j = 0; j < langApi.SUPPORTED.length; j++) {
+        (function (l) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = l === 'en' ? 'EN' : 'PT';
+          btn.setAttribute('aria-pressed', l === lang ? 'true' : 'false');
+          if (l === lang) btn.classList.add('is-active');
+          btn.addEventListener('click', function () { langApi.setLang(l); });
+          selector.appendChild(btn);
+        })(langApi.SUPPORTED[j]);
+      }
+
+      nav.appendChild(selector);
+    }
+  }
+
+  // --- Init on DOM ready ---
+  document.addEventListener('DOMContentLoaded', function () {
+    initLanguageSelector();
+    initScrollReveal();
+    initContactForm();
+    initDeletionForm();
+    initActiveNav();
+  });
+})();
+>>>>>>> Stashed changes

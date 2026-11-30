@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Account | Hot Air Balloon</title>
+  <meta name="description" content="Request deletion of your Hot Air Balloon account. All data will be permanently removed.">
+  <meta name="theme-color" content="#0A0E17">
+  <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+  <a class="hab-skip-link" href="#main">Skip to content</a>
+
+  <header class="hab-nav">
+    <div class="hab-nav__inner">
+      <a href="index-en.html" class="hab-nav__logo">🎈 Hot Air Balloon</a>
+      <ul class="hab-nav__links">
+        <li><a href="index-en.html#features">Features</a></li>
+        <li><a href="index-en.html#about">About</a></li>
+        <li><a href="contact-en.html">Contact</a></li>
+        <li><a href="privacy-en.html">Privacy</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hab-section">
+      <div class="hab-container" style="max-width: 640px;">
+        <h1 class="hab-section__title hab-reveal">Delete account</h1>
+        <p class="hab-section__desc hab-reveal">
+          This action is irreversible. All your data, including flight history, preferences and account information, will be permanently deleted.
+        </p>
+
+        <form id="deletion-form" class="hab-form hab-reveal" novalidate>
+          <div class="hab-field">
+            <label for="email">Confirm your email</label>
+            <input type="email" id="email" name="email" class="hab-input" required autocomplete="email" placeholder="you@email.com">
+          </div>
+
+          <div class="hab-field">
+            <label style="display: flex; align-items: flex-start; gap: var(--hab-space-2); cursor: pointer; font-weight: 400;">
+              <input type="checkbox" name="confirm" required style="margin-top: 4px;">
+              <span>I understand this action is permanent and cannot be undone.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="hab-btn hab-btn--primary" style="background: var(--hab-color-error); border-color: var(--hab-color-error);">Request deletion</button>
+        </form>
+
+        <p class="hab-reveal" style="margin-top: var(--hab-space-6); color: var(--hab-color-text-muted); font-size: var(--hab-font-size-sm);">
+          After submitting, you will receive a confirmation email. Deletion will be completed once you confirm via the link sent. Data in backups may take up to 90 days to be fully removed.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hab-footer">
+    <div class="hab-container">
+      <p class="hab-footer__text">© 2026 Hot Air Balloon. All rights reserved.</p>
+      <ul class="hab-footer__links">
+        <li><a href="privacy-en.html">Privacy Policy</a></li>
+        <li><a href="contact-en.html">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="src/js/main.js"></script>
+</body>
+</html>

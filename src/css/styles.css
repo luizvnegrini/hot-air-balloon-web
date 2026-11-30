@@ -736,3 +736,34 @@ a:hover { opacity: 0.7; }
   }
   html { scroll-behavior: auto; }
 }
+
+/* ---- Language Selector ---- */
+.pom-lang-selector {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 16px;
+}
+
+.pom-lang-selector button {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--pom-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--pom-font-body);
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--pom-transition);
+}
+
+.pom-lang-selector button:hover {
+  color: var(--pom-text);
+}
+
+.pom-lang-selector button.is-active {
+  color: var(--pom-accent);
+  border-color: rgba(48, 209, 88, 0.3);
+  background: rgba(48, 209, 88, 0.08);
+}

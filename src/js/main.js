@@ -9,8 +9,8 @@ const ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsI
 
 // ---- Mobile Nav Toggle ----
 document.addEventListener('DOMContentLoaded', () => {
-  const toggle = document.querySelector('.pom-nav__toggle')
-  const mobile = document.querySelector('.pom-nav__mobile')
+  const toggle = document.querySelector('.hab-nav__toggle')
+  const mobile = document.querySelector('.hab-nav__mobile')
 
   if (toggle && mobile) {
     toggle.addEventListener('click', () => {
@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ---- Scroll Reveal ----
-  const revealElements = document.querySelectorAll('.pom-reveal')
+  const revealElements = document.querySelectorAll('.hab-reveal')
   if (revealElements.length > 0) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -103,9 +103,9 @@ document.addEventListener('DOMContentLoaded', () => {
 function showStatus(el, message, type) {
   if (!el) return
   el.textContent = message
-  el.className = 'pom-form-status'
-  if (type === 'success') el.classList.add('pom-form-status--success')
-  if (type === 'error') el.classList.add('pom-form-status--error')
+  el.className = 'hab-form-status'
+  if (type === 'success') el.classList.add('hab-form-status--success')
+  if (type === 'error') el.classList.add('hab-form-status--error')
 }
 =======
 /**

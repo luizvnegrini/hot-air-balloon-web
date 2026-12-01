@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hot Air Balloon - Precision at every altitude</title>
-  <meta name="description" content="1Hz GNSS. AGL to the meter. Zero drift under canopy. FAI Section 7D compliant scoring for competition pilots.">
-  <meta property="og:title" content="Hot Air Balloon - Precision at every altitude">
-  <meta property="og:description" content="1Hz GNSS. AGL to the meter. Zero drift under canopy. FAI Section 7D compliant scoring.">
+  <title data-i18n="meta.title.index">Hot Air Balloon - Precisao em cada altitude</title>
+  <meta name="description" data-i18n="meta.description.index" data-i18n-attr="content" content="GNSS 1Hz. AGL metro a metro. Zero deriva sob o velame. Scoring FAI Section 7D para pilotos de competicao.">
+  <meta property="og:title" data-i18n="meta.title.index" data-i18n-attr="content" content="Hot Air Balloon - Precisao em cada altitude">
+  <meta property="og:description" data-i18n="meta.description.index" data-i18n-attr="content" content="GNSS 1Hz. AGL metro a metro. Zero deriva sob o velame. Scoring FAI Section 7D.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta name="theme-color" content="#0a0a0a">
@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/css/styles.css">
 </head>
-<body>
+<body data-page="index">
 <!-- Navigation -->
   <header class="hab-nav">
     <div class="hab-container hab-nav__inner">
@@ -24,9 +24,9 @@
         <span class="hab-nav__brand">Hot Air Balloon</span>
       </a>
       <nav class="hab-nav__links">
-        <a href="#how">Como funciona</a>
-        <a href="#features">Recursos</a>
-        <a href="#contact">Contato</a>
+        <a href="#how" data-i18n="nav.how">Como funciona</a>
+        <a href="#features" data-i18n="nav.features">Recursos</a>
+        <a href="#contact" data-i18n="nav.contact">Contato</a>
       </nav>
       <button class="hab-nav__toggle" aria-label="Menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -34,9 +34,9 @@
     </div>
     <div class="hab-nav__mobile">
       <nav class="hab-nav__mobile-links">
-        <a href="#how">Como funciona</a>
-        <a href="#features">Recursos</a>
-        <a href="#contact">Contato</a>
+        <a href="#how" data-i18n="nav.how">Como funciona</a>
+        <a href="#features" data-i18n="nav.features">Recursos</a>
+        <a href="#contact" data-i18n="nav.contact">Contato</a>
       </nav>
     </div>
   </header>
@@ -47,26 +47,25 @@
       <div class="hab-container hab-hero__layout">
         <div class="hab-hero__content">
           <h1 class="hab-hero__title">
-            Precisão em<br>
-            <span class="hab-hero__title-accent">cada altitude.</span>
+            <span data-i18n="hero.title.line1">Precisao em</span><br>
+            <span class="hab-hero__title-accent" data-i18n="hero.title.accent">cada altitude.</span>
           </h1>
-          <p class="hab-hero__subtitle">
-            Sem dúvida. Sem atraso.
+          <p class="hab-hero__subtitle" data-i18n="hero.subtitle">
+            Sem duvida. Sem atraso.
           </p>
-          <p class="hab-hero__desc">
-            Hot Air Balloon entrega navegação de competição com precisão instrumental. 
-            GNSS 1Hz, altitude AGL metro a metro, scoring FAI Section 7D - tudo offline.
+          <p class="hab-hero__desc" data-i18n="hero.desc">
+            Hot Air Balloon entrega navegacao de competicao com precisao instrumental. GNSS 1Hz, altitude AGL metro a metro, scoring FAI Section 7D - tudo offline.
           </p>
           <div class="hab-hero__actions">
-            <a href="#how" class="hab-btn hab-btn--primary">Como funciona</a>
-            <a href="#contact" class="hab-btn hab-btn--secondary">Contato</a>
+            <a href="#how" class="hab-btn hab-btn--primary" data-i18n="hero.cta.how">Como funciona</a>
+            <a href="#contact" class="hab-btn hab-btn--secondary" data-i18n="hero.cta.contact">Contato</a>
           </div>
           <div class="hab-hero__stores">
             <a href="#" class="hab-store-badge" aria-label="Download on the App Store">
               <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.68-.83 1.14-1.99 1.01-3.15-1.02.05-2.29.68-3.02 1.53-.67.78-1.26 2.04-1.1 3.16 1.14.09 2.31-.57 3.11-1.54z"/></svg>
               <span>App Store</span>
             </a>
-            <span class="hab-hero__android">Android em breve.</span>
+            <span class="hab-hero__android" data-i18n="hero.android">Android em breve.</span>
           </div>
         </div>
         <div class="hab-hero__visual">
@@ -96,62 +95,56 @@
     <!-- How it works -->
     <section id="how" class="hab-section">
       <div class="hab-container">
-        <span class="hab-section__eyebrow">Como funciona</span>
-        <h2 class="hab-section__title">Três passos simples.</h2>
+        <span class="hab-section__eyebrow" data-i18n="how.eyebrow">Como funciona</span>
+        <h2 class="hab-section__title" data-i18n="how.title">Tres passos simples.</h2>
         <div class="hab-steps">
           <div class="hab-step">
             <span class="hab-step__number">01</span>
-            <h3 class="hab-step__title">Configure sua prova.</h3>
-            <p class="hab-step__desc">
-              Defina targets, cilindros FAI e parâmetros da tarefa. 
-              Importe waypoints ou crie diretamente no mapa 3D.
+            <h3 class="hab-step__title" data-i18n="how.step1.title">Configure sua prova.</h3>
+            <p class="hab-step__desc" data-i18n="how.step1.desc">
+              Defina targets, cilindros FAI e parametros da tarefa. Importe waypoints ou crie diretamente no mapa 3D.
             </p>
           </div>
           <div class="hab-step">
             <span class="hab-step__number">02</span>
-            <h3 class="hab-step__title">Voe com precisão instrumental.</h3>
-            <p class="hab-step__desc">
-              Telemetria em tempo real: VS, GS, track, QNH, FL. 
-              Bearing e ETA para cada target, atualizados a cada segundo.
+            <h3 class="hab-step__title" data-i18n="how.step2.title">Voe com precisao instrumental.</h3>
+            <p class="hab-step__desc" data-i18n="how.step2.desc">
+              Telemetria em tempo real: VS, GS, track, QNH, FL. Bearing e ETA para cada target, atualizados a cada segundo.
             </p>
           </div>
           <div class="hab-step">
             <span class="hab-step__number">03</span>
-            <h3 class="hab-step__title">Tracking em tempo real.</h3>
-            <p class="hab-step__desc">
-              GNSS 1Hz com lock automático em turn-point a 300m. 
-              Telemetria ao vivo para equipe e organização.
+            <h3 class="hab-step__title" data-i18n="how.step3.title">Tracking em tempo real.</h3>
+            <p class="hab-step__desc" data-i18n="how.step3.desc">
+              GNSS 1Hz com lock automatico em turn-point a 300m. Telemetria ao vivo para equipe e organizacao.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Features / Private by design equivalent -->
+    <!-- Features -->
     <section id="features" class="hab-section hab-section--alt">
       <div class="hab-container">
-        <span class="hab-section__eyebrow">Recursos</span>
-        <h2 class="hab-section__title">Feito para competição.</h2>
+        <span class="hab-section__eyebrow" data-i18n="features.eyebrow">Recursos</span>
+        <h2 class="hab-section__title" data-i18n="features.title">Feito para competicao.</h2>
         <div class="hab-features">
           <div class="hab-feature">
-            <h3 class="hab-feature__title">GNSS 1Hz com validação FAI.</h3>
-            <p class="hab-feature__desc">
-              Lock automático em turn-point a 300m. GPS valida contra cilindro FAI. 
-              Sem falso positivo.
+            <h3 class="hab-feature__title" data-i18n="features.f1.title">GNSS 1Hz com validacao FAI.</h3>
+            <p class="hab-feature__desc" data-i18n="features.f1.desc">
+              Lock automatico em turn-point a 300m. GPS valida contra cilindro FAI. Sem falso positivo.
             </p>
           </div>
           <div class="hab-feature">
-            <h3 class="hab-feature__title">Mapa 3D com terreno.</h3>
-            <p class="hab-feature__desc">
-              Voe pelo contorno, não pela carta. Overlay com elevação. 
-              Altitude AGL precisa metro a metro.
+            <h3 class="hab-feature__title" data-i18n="features.f2.title">Mapa 3D com terreno.</h3>
+            <p class="hab-feature__desc" data-i18n="features.f2.desc">
+              Voe pelo contorno, nao pela carta. Overlay com elevacao. Altitude AGL precisa metro a metro.
             </p>
           </div>
           <div class="hab-feature">
-            <h3 class="hab-feature__title">Modo 100% offline.</h3>
-            <p class="hab-feature__desc">
-              Mapas, waypoints, telemetria - tudo cacheado antes da decolagem. 
-              Sem sinal? Sem problema.
+            <h3 class="hab-feature__title" data-i18n="features.f3.title">Modo 100% offline.</h3>
+            <p class="hab-feature__desc" data-i18n="features.f3.desc">
+              Mapas, waypoints, telemetria - tudo cacheado antes da decolagem. Sem sinal? Sem problema.
             </p>
           </div>
         </div>
@@ -161,23 +154,23 @@
     <!-- Contact -->
     <section id="contact" class="hab-section">
       <div class="hab-container">
-        <span class="hab-section__eyebrow">Contato</span>
-        <h2 class="hab-section__title">Tem uma pergunta? Fale conosco.</h2>
-        <p class="hab-section__desc">Dúvidas, feedback ou imprensa - queremos ouvir você.</p>
+        <span class="hab-section__eyebrow" data-i18n="contact.eyebrow">Contato</span>
+        <h2 class="hab-section__title" data-i18n="contact.title">Tem uma pergunta? Fale conosco.</h2>
+        <p class="hab-section__desc" data-i18n="contact.desc">Duvidas, feedback ou imprensa - queremos ouvir voce.</p>
         <form class="hab-contact-form" id="contactForm" novalidate>
           <div class="hab-form-group">
-            <label for="contactName" class="hab-form-label">Nome</label>
+            <label for="contactName" class="hab-form-label" data-i18n="contact.label.name">Nome</label>
             <input type="text" id="contactName" name="name" class="hab-form-input" required autocomplete="name">
           </div>
           <div class="hab-form-group">
-            <label for="contactEmail" class="hab-form-label">E-mail</label>
+            <label for="contactEmail" class="hab-form-label" data-i18n="contact.label.email">E-mail</label>
             <input type="email" id="contactEmail" name="email" class="hab-form-input" required autocomplete="email">
           </div>
           <div class="hab-form-group">
-            <label for="contactMessage" class="hab-form-label">Mensagem</label>
+            <label for="contactMessage" class="hab-form-label" data-i18n="contact.label.message">Mensagem</label>
             <textarea id="contactMessage" name="message" class="hab-form-textarea" rows="5" required></textarea>
           </div>
-          <button type="submit" class="hab-btn hab-btn--primary hab-btn--full" id="contactSubmit">
+          <button type="submit" class="hab-btn hab-btn--primary hab-btn--full" id="contactSubmit" data-i18n="contact.submit">
             Enviar mensagem
           </button>
           <p class="hab-form-status" id="contactStatus" role="status" aria-live="polite"></p>
@@ -192,20 +185,21 @@
       <div class="hab-footer__inner">
         <div class="hab-footer__brand">
           <img src="src/assets/logo-dark.png" alt="Hot Air Balloon" class="hab-footer__logo">
-          <p class="hab-footer__tagline">Instrument-grade precision</p>
+          <p class="hab-footer__tagline" data-i18n="footer.tagline">Instrument-grade precision</p>
         </div>
         
       </div>
       <div class="hab-footer__bottom">
-        <p>&copy; 2026 Hot Air Balloon. Todos os direitos reservados.</p>
+        <p>&copy; 2026 Hot Air Balloon. <span data-i18n="footer.rights">Todos os direitos reservados.</span></p>
         <div class="hab-footer__legal">
-          <a href="terms.html">Privacidade</a>
-          <a href="delete-account.html">Excluir conta</a>
+          <a href="privacy.html" data-i18n="footer.privacy">Privacidade</a>
+          <a href="delete-account.html" data-i18n="footer.delete-account">Excluir conta</a>
         </div>
       </div>
     </div>
   </footer>
 
+  <script src="src/js/i18n.js"></script>
   <script src="src/js/main.js"></script>
 </body>
 </html>

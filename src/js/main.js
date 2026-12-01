@@ -1,6 +1,6 @@
 /* ============================================
- Hot Air Balloon — Main JS
- PicsOfMe clone style with functional forms
+ Hot Air Balloon - Main JS
+ State-based i18n + functional forms
  ============================================ */
 
 const SUPABASE_URL = 'https://smjajnglbckhklsbrivi.supabase.co'
@@ -18,7 +18,6 @@ document.addEventListener('DOMContentLoaded', () => {
       mobile.classList.toggle('is-open', !expanded)
     })
 
-    // Close mobile nav on link click
     mobile.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         toggle.setAttribute('aria-expanded', 'false')
@@ -43,31 +42,37 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ---- Contact Form ----
-  const contactForm = document.getElementById('contactForm')
+  const contactForm = document.getElementById('contactForm') || document.getElementById('contact-form')
   if (contactForm) {
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault()
 
-      const name = document.getElementById('contactName').value.trim()
-      const email = document.getElementById('contactEmail').value.trim()
-      const message = document.getElementById('contactMessage').value.trim()
-      const statusEl = document.getElementById('contactStatus')
-      const submitBtn = document.getElementById('contactSubmit')
+      const nameEl = document.getElementById('contactName') || document.getElementById('name')
+      const emailEl = document.getElementById('contactEmail') || document.getElementById('email')
+      const messageEl = document.getElementById('contactMessage') || document.getElementById('message')
+      const statusEl = document.getElementById('contactStatus') || document.getElementById('contact-status')
+      const submitBtn = document.getElementById('contactSubmit') || contactForm.querySelector('button[type="submit"]')
 
-      // Validate
+      const name = nameEl ? nameEl.value.trim() : ''
+      const email = emailEl ? emailEl.value.trim() : ''
+      const message = messageEl ? messageEl.value.trim() : ''
+
+      const lang = window._habLang ? window._habLang.getLang() : 'pt'
+      const t = window._habT || function () { return '' }
+
       if (!name || !email || !message) {
-        showStatus(statusEl, 'Preencha todos os campos.', 'error')
+        showStatus(statusEl, t('contact.error.required'), 'error')
         return
       }
 
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        showStatus(statusEl, 'E-mail inválido.', 'error')
+        showStatus(statusEl, t('contact.error.email'), 'error')
         return
       }
 
-      // Disable button
       submitBtn.disabled = true
-      submitBtn.textContent = 'Enviando...'
+      const originalText = submitBtn.textContent
+      submitBtn.textContent = t('contact.sending')
       showStatus(statusEl, '', '')
 
       try {
@@ -83,17 +88,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = await response.json()
 
         if (response.ok) {
-          showStatus(statusEl, data.message || 'Mensagem enviada com sucesso!', 'success')
+          showStatus(statusEl, data.message || t('contact.success'), 'success')
           contactForm.reset()
         } else {
-          showStatus(statusEl, data.error || 'Erro ao enviar mensagem.', 'error')
+          showStatus(statusEl, data.error || t('contact.error.generic'), 'error')
         }
       } catch (err) {
         console.error('[contact] Error:', err)
-        showStatus(statusEl, 'Erro de conexão. Tente novamente.', 'error')
+        showStatus(statusEl, t('contact.error.connection'), 'error')
       } finally {
         submitBtn.disabled = false
-        submitBtn.textContent = 'Enviar mensagem'
+        submitBtn.textContent = originalText
       }
     })
   }
@@ -106,70 +111,125 @@ function showStatus(el, message, type) {
   if (type === 'success') el.classList.add('hab-form-status--success')
   if (type === 'error') el.classList.add('hab-form-status--error')
 }
-// ---- Language Selector (auto-redirect + UI injection) ----
+
+// ---- Language Selector (state-based, no redirect) ----
 ;(function () {
   var STORAGE_KEY = 'hab-lang'
   var DEFAULT_LANG = 'pt'
   var SUPPORTED = ['en', 'pt']
-
-  var PAGE_MAP = {
-    'index':            { en: 'index-en.html',            pt: 'index.html' },
-    'index-en':         { en: 'index-en.html',            pt: 'index.html' },
-    'contact':          { en: 'contact-en.html',          pt: 'contact.html' },
-    'contact-en':       { en: 'contact-en.html',          pt: 'contact.html' },
-    'privacy':          { en: 'privacy-en.html',          pt: 'privacy.html' },
-    'privacy-en':       { en: 'privacy-en.html',          pt: 'privacy.html' },
-    'terms':            { en: 'terms-en.html',            pt: 'terms.html' },
-    'terms-en':         { en: 'terms-en.html',            pt: 'terms.html' },
-    'delete-account':   { en: 'delete-account-en.html',   pt: 'delete-account.html' },
-    'delete-account-en':{ en: 'delete-account-en.html',   pt: 'delete-account.html' }
-  }
 
   function getLang() {
     var stored = localStorage.getItem(STORAGE_KEY)
     return stored && SUPPORTED.indexOf(stored) !== -1 ? stored : DEFAULT_LANG
   }
 
-  function getPageBase() {
-    var path = window.location.pathname
-    var file = path.split('/').pop() || 'index.html'
-    return file.replace(/\.html$/, '') || 'index'
-  }
+  function applyTranslations(lang) {
+    var translations = window._habTranslations
+    if (!translations || !translations[lang]) return
 
-  function redirectToLang(lang) {
-    var base = getPageBase()
-    var mapping = PAGE_MAP[base]
-    if (!mapping) return
-    var target = mapping[lang]
-    if (!target) return
-    var parts = window.location.pathname.split('/')
-    parts[parts.length - 1] = target
-    var newPath = parts.join('/')
-    if (newPath !== window.location.pathname) {
-      window.location.replace(newPath + window.location.hash)
+    var dict = translations[lang]
+
+    // Helper for translation lookup
+    window._habT = function (key) {
+      return dict[key] || key
+    }
+
+    // Update all elements with data-i18n attribute
+    var elements = document.querySelectorAll('[data-i18n]')
+    for (var i = 0; i < elements.length; i++) {
+      var el = elements[i]
+      var key = el.getAttribute('data-i18n')
+      var value = dict[key]
+      if (value === undefined) continue
+
+      var attr = el.getAttribute('data-i18n-attr')
+      if (attr) {
+        el.setAttribute(attr, value)
+      } else if (el.getAttribute('data-i18n-html') === 'true') {
+        el.innerHTML = value
+      } else {
+        el.textContent = value
+      }
+    }
+
+    // Update placeholders
+    var placeholders = document.querySelectorAll('[data-i18n-placeholder]')
+    for (var j = 0; j < placeholders.length; j++) {
+      var pel = placeholders[j]
+      var pkey = pel.getAttribute('data-i18n-placeholder')
+      if (dict[pkey] !== undefined) {
+        pel.setAttribute('placeholder', dict[pkey])
+      }
+    }
+
+    // Update document lang
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
+
+    // Update meta tags
+    var titleEl = document.querySelector('title')
+    var metaTitleKey = document.body.getAttribute('data-page')
+    if (titleEl && metaTitleKey && dict['meta.title.' + metaTitleKey]) {
+      titleEl.textContent = dict['meta.title.' + metaTitleKey]
+    }
+
+    var descEl = document.querySelector('meta[name="description"]')
+    if (descEl && metaTitleKey && dict['meta.description.' + metaTitleKey]) {
+      descEl.setAttribute('content', dict['meta.description.' + metaTitleKey])
+    }
+
+    var ogTitleEl = document.querySelector('meta[property="og:title"]')
+    if (ogTitleEl && metaTitleKey && dict['meta.title.' + metaTitleKey]) {
+      ogTitleEl.setAttribute('content', dict['meta.title.' + metaTitleKey])
+    }
+
+    var ogDescEl = document.querySelector('meta[property="og:description"]')
+    if (ogDescEl && metaTitleKey && dict['meta.description.' + metaTitleKey]) {
+      ogDescEl.setAttribute('content', dict['meta.description.' + metaTitleKey])
+    }
+
+    var ogLocaleEl = document.querySelector('meta[property="og:locale"]')
+    if (ogLocaleEl) {
+      ogLocaleEl.setAttribute('content', lang === 'pt' ? 'pt_BR' : 'en_US')
     }
   }
 
-  var currentLang = getLang()
-  redirectToLang(currentLang)
-
+  // Expose API
   window._habLang = {
     getLang: getLang,
     setLang: function (lang) {
       if (SUPPORTED.indexOf(lang) === -1) return
       localStorage.setItem(STORAGE_KEY, lang)
-      redirectToLang(lang)
+      applyTranslations(lang)
+      updateSelectorUI(lang)
     },
     SUPPORTED: SUPPORTED
   }
 
+  function updateSelectorUI(lang) {
+    var buttons = document.querySelectorAll('.hab-lang-selector button')
+    for (var i = 0; i < buttons.length; i++) {
+      var btn = buttons[i]
+      var btnLang = btn.getAttribute('data-lang')
+      btn.setAttribute('aria-pressed', btnLang === lang ? 'true' : 'false')
+      if (btnLang === lang) {
+        btn.classList.add('is-active')
+      } else {
+        btn.classList.remove('is-active')
+      }
+    }
+  }
+
+  // Initialize on DOMContentLoaded
   document.addEventListener('DOMContentLoaded', function () {
     var langApi = window._habLang
     if (!langApi) return
 
     var lang = langApi.getLang()
-    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
 
+    // Apply translations immediately
+    applyTranslations(lang)
+
+    // Inject language selector into nav
     var navInners = document.querySelectorAll('.hab-nav__inner')
     for (var i = 0; i < navInners.length; i++) {
       var nav = navInners[i]
@@ -185,6 +245,7 @@ function showStatus(el, message, type) {
           var btn = document.createElement('button')
           btn.type = 'button'
           btn.textContent = l === 'en' ? 'EN' : 'PT'
+          btn.setAttribute('data-lang', l)
           btn.setAttribute('aria-pressed', l === lang ? 'true' : 'false')
           if (l === lang) btn.classList.add('is-active')
           btn.addEventListener('click', function () { langApi.setLang(l) })

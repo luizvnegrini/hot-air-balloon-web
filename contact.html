@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contato - Hot Air Balloon</title>
-  <meta name="description" content="Entre em contato com a equipe Hot Air Balloon. Dúvidas, sugestões ou parcerias.">
+  <title data-i18n="meta.title.contact">Contato - Hot Air Balloon</title>
+  <meta name="description" data-i18n="meta.description.contact" data-i18n-attr="content" content="Entre em contato com a equipe Hot Air Balloon. Duvidas, sugestoes ou parcerias.">
   <meta name="theme-color" content="#1C1C1E">
   <link rel="stylesheet" href="src/css/styles.css">
 </head>
-<body>
-  <a class="hab-skip-link" href="#main">Pular para o conteúdo</a>
+<body data-page="contact">
+  <a class="hab-skip-link" href="#main" data-i18n="nav.skip">Pular para o conteudo</a>
 
   <header class="hab-nav">
-    <div class="hab-nav__inner">
-<a href="index.html" class="hab-nav__logo">
+    <div class="hab-container hab-nav__inner">
+      <a href="index.html" class="hab-nav__logo">
         <img src="src/assets/logo-dark.png" alt="Hot Air Balloon" class="hab-nav__logo-img">
         <span class="hab-nav__brand">Hot Air Balloon</span>
       </a>
@@ -21,9 +21,9 @@
         <span class="hab-nav__toggle-icon"><span></span><span></span><span></span></span>
       </button>
       <ul class="hab-nav__links">
-        <li><a href="index.html#features">Recursos</a></li>
-        <li><a href="index.html#about">Sobre</a></li>
-        <li><a href="contact.html" class="active">Contato</a></li>
+        <li><a href="index.html#features" data-i18n="nav.features">Recursos</a></li>
+        <li><a href="index.html#about" data-i18n="nav.about">Sobre</a></li>
+        <li><a href="contact.html" class="active" data-i18n="nav.contact">Contato</a></li>
       </ul>
     </div>
   </header>
@@ -31,9 +31,9 @@
   <main id="main">
     <section class="hab-page-header">
       <div class="hab-container">
-        <h1 class="hab-page-header__title hab-reveal">Fale conosco</h1>
-        <p class="hab-page-header__desc hab-reveal">
-          Tem dúvidas, sugestões ou quer saber mais sobre o Hot Air Balloon? Preencha o formulário abaixo e responderemos o mais breve possível.
+        <h1 class="hab-page-header__title hab-reveal" data-i18n="contact.page.title">Fale conosco</h1>
+        <p class="hab-page-header__desc hab-reveal" data-i18n="contact.page.desc">
+          Tem duvidas, sugestoes ou quer saber mais sobre o Hot Air Balloon? Preencha o formulario abaixo e responderemos o mais breve possivel.
         </p>
       </div>
     </section>
@@ -42,36 +42,37 @@
       <div class="hab-container">
         <form id="contact-form" class="hab-form hab-reveal" novalidate>
           <div class="hab-field">
-            <label for="name">Nome completo</label>
-            <input type="text" id="name" name="name" class="hab-input" required autocomplete="name" placeholder="Seu nome">
+            <label for="name" data-i18n="contact.page.label.name">Nome completo</label>
+            <input type="text" id="name" name="name" class="hab-input" required autocomplete="name" data-i18n-placeholder="contact.page.placeholder.name" placeholder="Seu nome">
           </div>
 
           <div class="hab-field">
-            <label for="email">E-mail</label>
-            <input type="email" id="email" name="email" class="hab-input" required autocomplete="email" placeholder="seu@email.com">
+            <label for="email" data-i18n="contact.label.email">E-mail</label>
+            <input type="email" id="email" name="email" class="hab-input" required autocomplete="email" data-i18n-placeholder="contact.page.placeholder.email" placeholder="seu@email.com">
           </div>
 
           <div class="hab-field">
-            <label for="message">Mensagem</label>
-            <textarea id="message" name="message" class="hab-textarea" required placeholder="Como podemos ajudar?"></textarea>
+            <label for="message" data-i18n="contact.label.message">Mensagem</label>
+            <textarea id="message" name="message" class="hab-textarea" required data-i18n-placeholder="contact.page.placeholder.message" placeholder="Como podemos ajudar?"></textarea>
           </div>
 
-          <button type="submit" class="hab-btn hab-btn--primary">Enviar mensagem</button>
+          <button type="submit" class="hab-btn hab-btn--primary" data-i18n="contact.submit">Enviar mensagem</button>
         </form>
       </div>
     </section>
   </main>
 
   <footer class="hab-footer">
-    <div class="hab-footer__inner">
-      <p class="hab-footer__text">© 2026 Hot Air Balloon. Todos os direitos reservados.</p>
+    <div class="hab-container hab-footer__inner">
+      <p class="hab-footer__text">&copy; 2026 Hot Air Balloon. <span data-i18n="footer.rights">Todos os direitos reservados.</span></p>
       <ul class="hab-footer__links">
-        <li><a href="index.html">Voltar ao início</a></li>
-        <li><a href="delete-account.html" class="hab-footer__link--discrete">Excluir minha conta</a></li>
+        <li><a href="index.html" data-i18n="nav.back-home">Voltar ao inicio</a></li>
+        <li><a href="delete-account.html" class="hab-footer__link--discrete" data-i18n="footer.delete-my-account">Excluir minha conta</a></li>
       </ul>
     </div>
   </footer>
 
+  <script src="src/js/i18n.js"></script>
   <script src="src/js/main.js"></script>
 </body>
 </html>

@@ -92,6 +92,24 @@
     .status-icon.success { background: rgba(48, 209, 88, 0.15); color: #30D158; }
     .status-icon.error { background: rgba(255, 69, 58, 0.15); color: #FF453A; }
 
+    /* Deletion request form */
+    .request-form { max-width: 520px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .request-form label { font-size: 14px; font-weight: 500; color: #FFFFFF; margin-top: 8px; }
+    .request-form input, .request-form textarea {
+      font: inherit; color: #FFFFFF; background: #1C1C1E;
+      border: 1px solid #2C2C2E; border-radius: 12px; padding: 12px 14px;
+    }
+    .request-form textarea { resize: vertical; }
+    .request-form input:focus, .request-form textarea:focus { outline: 2px solid #3B82F6; outline-offset: 1px; }
+    .request-form button {
+      font: inherit; font-weight: 600; color: #FFFFFF; background: #FF453A;
+      border: 0; border-radius: 12px; padding: 14px 20px; margin-top: 12px; cursor: pointer;
+    }
+    .request-form button:disabled { opacity: 0.6; cursor: default; }
+    .form-status { min-height: 24px; margin: 8px 0 0; font-size: 15px; color: #A3A3A3; }
+    .form-status.success { color: #30D158; }
+    .form-status.error { color: #FF453A; }
+
     .hidden { display: none !important; }
 
     @media (max-width: 768px) {
@@ -155,7 +173,15 @@
         <p>Sua conta é fechada e você é desconectado.</p>
 
         <h2>Solicitar exclusão sem o app</h2>
-        <p>Se você não conseguir usar o app, envie uma solicitação através do nosso <a href="./contact.html">formulário de contato</a> com o número de telefone ou e-mail da sua conta. Verificamos sua identidade antes de excluir qualquer coisa.</p>
+        <p>Informe o e-mail da sua conta. Enviaremos um link de confirmação para esse e-mail, e a conta só é excluída depois que você clicar nele.</p>
+        <form id="deletion-request-form" class="request-form" novalidate>
+          <label for="deletion-email">E-mail da conta</label>
+          <input type="email" id="deletion-email" name="email" required autocomplete="email" placeholder="seu@email.com">
+          <label for="deletion-reason">Motivo (opcional)</label>
+          <textarea id="deletion-reason" name="reason" rows="3" maxlength="500"></textarea>
+          <button type="submit" id="deletion-submit">Solicitar exclusão</button>
+          <p id="deletion-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
 
         <h2>O que acontece com seus dados</h2>
         <p>Após a exclusão da conta:</p>
@@ -204,6 +230,37 @@
         if (msg) document.getElementById('error-message').textContent = msg;
         showState('error');
       }
+
+      var requestForm = document.getElementById('deletion-request-form');
+      requestForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var email = document.getElementById('deletion-email').value.trim();
+        var reason = document.getElementById('deletion-reason').value.trim();
+        var status = document.getElementById('deletion-status');
+        var button = document.getElementById('deletion-submit');
+        function show(text, kind) {
+          status.textContent = text;
+          status.className = 'form-status' + (kind ? ' ' + kind : '');
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          show('Informe um e-mail válido.', 'error');
+          return;
+        }
+        button.disabled = true;
+        show('Enviando...', '');
+        fetch(SUPABASE_URL + '/functions/v1/request-account-deletion', {
+          method: 'POST',
+          headers: HEADERS,
+          body: JSON.stringify({ email: email, reason: reason || null })
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            requestForm.reset();
+            show('Se existir uma conta com este e-mail, enviamos um link de confirmação. Ele vale por 24 horas. Confira também a caixa de spam.', 'success');
+          })
+          .catch(function () { show('Não foi possível enviar agora. Tente novamente em instantes.', 'error'); })
+          .finally(function () { button.disabled = false; });
+      });
 
       var params = new URLSearchParams(window.location.search);
       var token = params.get('token');

@@ -190,6 +190,9 @@
     (function () {
       var SUPABASE_URL = 'https://smjajnglbckhklsbrivi.supabase.co';
       var FUNCTION_NAME = 'confirm-account-deletion';
+      // Public anon key (same as src/js/main.js): the functions require a JWT.
+      var ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNtamFqbmdsYmNraGtsc2JyaXZpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc4NTE1NjMsImV4cCI6MjEwMzQyNzU2M30._QqGTEY-HgfUw0-JD74qQQJS6u2pW574dMTSrycfQHQ';
+      var HEADERS = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + ANON_KEY };
 
       function showState(stateId) {
         ['loading', 'success', 'error', 'info'].forEach(function (s) {
@@ -211,7 +214,7 @@
 
       fetch(SUPABASE_URL + '/functions/v1/' + FUNCTION_NAME, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: HEADERS,
         body: JSON.stringify({ token: token })
       })
         .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })

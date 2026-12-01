@@ -170,7 +170,7 @@ function showStatus(el, message, type) {
     var lang = langApi.getLang()
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
 
-    var navInners = document.querySelectorAll('.pom-nav__inner')
+    var navInners = document.querySelectorAll('.hab-nav__inner')
     for (var i = 0; i < navInners.length; i++) {
       var nav = navInners[i]
       if (nav.querySelector('.hab-lang-selector')) continue
